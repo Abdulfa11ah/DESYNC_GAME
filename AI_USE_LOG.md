@@ -10,3 +10,4 @@ This log records technical work for human disclosure review. The team retains cr
 - Phase 3. Integrate verified CC0 sheets, tile resources and physics-timed actor views.
 - Phase 4. Connect editable areas with Camp gates, camera and safe session travel.
 - Phase 5. Add countdown bridge with clearance guard and traversal tests.
+- Phase 6. Record bounded echo snapshots and latch the Dunes door on distinct plates.

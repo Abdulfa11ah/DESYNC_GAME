@@ -1,0 +1,21 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://world/solid_group.gd" id="1"]
+[ext_resource type="TileSet" path="res://visuals/cave_desert_tileset.tres" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s0"]
+size = Vector2(32, 192)
+
+[node name="Door" type="StaticBody2D" ]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1")
+
+
+[node name="Block1" type="CollisionShape2D" parent="."]
+position = Vector2(16.0, 96.0)
+shape = SubResource("s0")
+
+[node name="Tiles" type="TileMapLayer" parent="."]
+collision_enabled = false
+tile_set = ExtResource("2")
+tile_map_data = PackedByteArray("AAAAAAAAAAAYAAAAAAAAAAEAAAAYAAIAAAAAAAIAAAAYAAIAAAAAAAMAAAAYAAIAAAAAAAQAAAAYAAIAAAAAAAUAAAAYAAIAAAAAAAYAAAAYAAIAAAAAAAcAAAAYAAIAAAAAAAgAAAAYAAIAAAAAAAkAAAAYAAIAAAAAAAoAAAAYAAIAAAAAAAsAAAAYAAUAAAABAAAAAAAdAAAAAAABAAEAAAAdAAIAAAABAAIAAAAdAAIAAAABAAMAAAAdAAIAAAABAAQAAAAdAAIAAAABAAUAAAAdAAIAAAABAAYAAAAdAAIAAAABAAcAAAAdAAIAAAABAAgAAAAdAAIAAAABAAkAAAAdAAIAAAABAAoAAAAdAAIAAAABAAsAAAAdAAUAAAA=")

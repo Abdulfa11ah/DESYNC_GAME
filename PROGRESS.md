@@ -34,3 +34,9 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - One state controls the bridge visibility and collision mask. If the player intersects the appearing bridge, wait at zero until clear before starting all 240 active ticks.
 - 48 checks passed including the optional --sweep. Verified 180/240 ticks, spam, pause, occupied activation, retry and real-body collection across the active bridge. Of 180 sampled jump/air-jump/dash timings the furthest closed-bridge run reached 287.75 px before a fall against a 352 px gap. This is a sampled check, not an exhaustive proof.
 - Dunes, Mirror, pause UI and end-to-end tests remain.
+
+## Phase 6 — Dunes
+
+- Recorded 360 fixed-tick transforms and poses in a ring, copied independent playback snapshots, and evaluated the two foot sensors against plate shapes. The last sample remains visible for one tick and expires before the next occupancy evaluation.
+- 55 checks passed including 1,100 inserts and overwrite, partial and empty history, held plate identity, reverse solution, repeated Q, latch and reset. A simulated player recorded six seconds on A and ran through the unlocked door to the crystal.
+- Remaining systems are Mirror, final UI, integration testing and Web delivery.
