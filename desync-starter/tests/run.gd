@@ -45,6 +45,7 @@ func run() -> void:
 	await preload("res://tests/test_delay.gd").new().test(self)
 	await preload("res://tests/test_replay.gd").new().test(self)
 	await preload("res://tests/test_reality.gd").new().test(self)
+	await preload("res://tests/test_progress.gd").new().test(self)
 	await preload("res://tests/test_movement.gd").new().test(self)
 	print("RESULT checks=", checks, " failures=", failures)
 	quit(int(failures > 0))

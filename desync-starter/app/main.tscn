@@ -1,4 +1,6 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
 [ext_resource type="Script" path="res://app/main.gd" id="1"]
 [ext_resource type="Script" path="res://app/game_input.gd" id="2"]
 
@@ -14,15 +16,5 @@ process_mode = 1
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
-[node name="HUD" type="Label" parent="Interface"]
-offset_left = 8.0
-offset_top = 6.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 11
-
-[node name="Pause" type="Label" parent="Interface"]
-visible = false
-offset_left = 128.0
-offset_top = 100.0
-text = "Paused   Esc to resume"
+[node name="HUD" parent="Interface" instance=ExtResource("hud")]
+[node name="Pause" parent="Interface" instance=ExtResource("pause")]

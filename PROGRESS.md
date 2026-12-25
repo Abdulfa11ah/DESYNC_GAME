@@ -46,3 +46,10 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Added two static, separately editable collision groups, a shared checkpoint and a mask swap after positive-area shape validation. Added full-height complementary barriers to require midair switching.
 - 65 checks passed. Rejected partial/full overlap, accepted exact border contact, preserved velocity, dash time and charges. Real bodies failed early and no-switch approaches and collected after a midair switch.
 - Reviewed all four scenes graphically. Move the Forest tree sprites from a fixed backdrop onto supported terrain during integration. UI and full-run checks remain.
+
+## Phase 8 — Session and UI
+
+- Added the functional HUD and standard pause menu with restart confirmation. Session crystals are keyed by region, and menu travel, fall, retry and revisit preserve them. F3 tuning and quick-load are debug-build only.
+- Added opt-in diagnostic labels and engine collision geometry for development inspection. Release preset includes only the main scene and dependencies.
+- 196 checks passed, including six visit orders with fixture positioning, safe reset, deduplication, focus and resume, confirmation and debug controls. Full input-only verification remains.
+- The large official download stopped at 962 MiB, then resumed via HTTP Range. No unverified templates used.

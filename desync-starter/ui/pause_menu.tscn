@@ -1,0 +1,34 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="1"]
+[sub_resource type="Theme" id="small"]
+default_font_size = 12
+[node name="Pause" type="PanelContainer"]
+process_mode = 3
+visible = false
+offset_left = 118.0
+offset_top = 60.0
+offset_right = 362.0
+offset_bottom = 210.0
+theme = SubResource("small")
+script = ExtResource("1")
+[node name="Options" type="VBoxContainer" parent="."]
+alignment = 1
+[node name="Title" type="Label" parent="Options"]
+text = "Paused"
+horizontal_alignment = 1
+[node name="Resume" type="Button" parent="Options"]
+text = "Resume"
+[node name="Camp" type="Button" parent="Options"]
+text = "Return to Camp"
+[node name="Restart" type="Button" parent="Options"]
+text = "Restart Run"
+[node name="Confirm" type="VBoxContainer" parent="."]
+visible = false
+alignment = 1
+[node name="Title" type="Label" parent="Confirm"]
+text = "Restart and clear all crystals?"
+horizontal_alignment = 1
+[node name="Cancel" type="Button" parent="Confirm"]
+text = "Cancel"
+[node name="Restart" type="Button" parent="Confirm"]
+text = "Restart Run"

@@ -12,3 +12,4 @@ This log records technical work for human disclosure review. The team retains cr
 - Phase 5. Add countdown bridge with clearance guard and traversal tests.
 - Phase 6. Record bounded echo snapshots and latch the Dunes door on distinct plates.
 - Phase 7. Implement atomic reality changes and guarded midair crossing.
+- Phase 8. Connect progression, pause and focus handling, and gated developer tools.

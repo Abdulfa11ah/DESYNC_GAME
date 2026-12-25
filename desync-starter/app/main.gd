@@ -13,7 +13,25 @@ var area: PlayArea
 var pending := false
 @onready var controls: GameInput = $GameInput
 
+@onready var menu := $Interface/Pause
+var debug_panel
+var inspecting := false
+
 func _ready() -> void:
+	menu.resume_requested.connect(pause.bind(false))
+	menu.return_requested.connect(return_to_camp)
+	menu.restart_confirmed.connect(restart)
+	if OS.is_debug_build():
+		debug_panel = load("res://dev/debug_overlay.tscn").instantiate()
+		$Interface.add_child(debug_panel)
+		inspecting = "--inspection" in OS.get_cmdline_user_args()
+		if inspecting:
+			get_tree().debug_collisions_hint = true
+			var warning := Label.new()
+			warning.text = "DEVELOPMENT   Collision inspection"
+			warning.position = Vector2(8, 24)
+			warning.add_theme_font_size_override("font_size", 11)
+			$Interface.add_child(warning)
 	_load_area(&"camp", &"Entry")
 
 func _load_area(id: StringName, marker: StringName) -> void:
@@ -30,6 +48,15 @@ func _load_area(id: StringName, marker: StringName) -> void:
 	area = incoming
 	$WorldSlot.add_child(area)
 	area.enter(session, tuning)
+	if inspecting:
+		for item in ["Player", "Crystal", "Echo", "Campfire", "Bridge", "Door", "RealityA", "RealityB"]:
+			var target := area.get_node_or_null(NodePath(item))
+			if target:
+				var label := Label.new()
+				label.text = item
+				label.position.y = -32
+				label.add_theme_font_size_override("font_size", 10)
+				target.add_child(label)
 	area.retry_requested.connect(retry)
 	area.travel_requested.connect(travel)
 	area.checkpoint_reached.connect(_checkpoint)
@@ -62,9 +89,14 @@ func _input(event: InputEvent) -> void:
 	if pending:
 		return
 	if event.is_action_pressed(&"pause"):
-		pause(not get_tree().paused)
+		if get_tree().paused:
+			menu.escape()
+		else:
+			pause(true)
 		get_viewport().set_input_as_handled()
 	elif not get_tree().paused:
+		if debug_panel:
+			debug_panel.handle(event, self)
 		controls.capture(event)
 
 func _notification(what: int) -> void:
@@ -75,7 +107,19 @@ func pause(value: bool) -> void:
 	controls.clear()
 	area.player.buffered = 0
 	get_tree().paused = value
-	$Interface/Pause.visible = value
+	menu.visible = value
+	if value:
+		menu.confirm(false)
+
+func return_to_camp() -> void:
+	pause(false)
+	travel(&"camp")
+
+func restart() -> void:
+	pause(false)
+	session = RunState.new()
+	tuning = DEFAULT_CONFIG.duplicate()
+	queue_area(&"camp", &"Entry")
 
 func _physics_process(dt: float) -> void:
 	if pending or get_tree().paused:
@@ -84,4 +128,6 @@ func _physics_process(dt: float) -> void:
 	refresh()
 
 func refresh() -> void:
-	$Interface/HUD.text = "%s     Crystals %d/3     %s" % [area.title, session.crystals.size(), area.status()]
+	$Interface/HUD.refresh(area, session.crystals.size())
+	if debug_panel and debug_panel.visible:
+		debug_panel.refresh(area, session.checkpoint)
