@@ -1,0 +1,82 @@
+DESYNC | Godot starter | Engineering brief for Codex
+
+Build a working, editable 2D side-scrolling platformer prototype in this workspace. Implement the code, run it, test it, fix what you find, and deliver the actual project. A plan alone is insufficient. The team's first question is whether running, jumping, dashing and the three region mechanics feel good together.
+
+Inspect the repository and any AGENTS.md files first. Preserve existing work. Use the existing compatible Godot project if present. Otherwise create desync-starter/ without overwriting unrelated files. Make reasonable technical decisions independently and report them. Do not publish, push, spend money, sign in, or accept new agreements.
+
+1. Scope and jam constraints
+
+Build exactly four connected playable areas. The Camp is the initial scene and safe hub. Timeworn Forest, Echoing Dunes and Mirror Fracture each contain one short, repeatable movement test followed by one mechanic test. Every area must be reachable without a debug shortcut. Target a 5 to 10 minute first playtest. Leave combat, bosses, additional regions, narrative, inventories, upgrades, save files and multiplayer out of this iteration.
+
+Treat this as an internal engineering prototype. The LKROUDJ rules are at https://itch.io/jam/cic-lkroudj. AI is restricted to code and debugging. Implement the specified mechanics using editable test fixtures. Leave final creative layouts, art direction, writing, audio and submission materials to the human team.
+
+- No AI-generated art, animation frames, backgrounds, icons, logos, shaders used to generate artwork, music, voice or sound effects. Never draw replacement art procedurally or embed generated media in code. Do not use the earlier DESYNC artbook, fieldbook, maps, covers, generated_images folder or any unverified media.
+- Keep this starter silent. Use standard Godot controls and plain functional labels. Use existing licensed sprite frames. Flipping an existing sprite for facing, changing opacity for an echo and showing existing tiles for alternate collision states are runtime operations.
+- The jam expects a browser build, source links for every external pack on the game page, and a short, accurate AI disclosure. Keep a factual development log. Do not write promotional copy, invent a disclosure or claim eligibility. Flag any unresolved rule issues for the team.
+
+2. Engine and workflow
+
+Use a stable Godot 4.x release supporting TileMapLayer and single-threaded Web export, preferably an installed 4.4 or newer version. Use GDScript, the Compatibility renderer, a 60 Hz physics tick, a 480 x 270 logical viewport, nearest filtering, aspect-preserving scaling and a bounded Camera2D. Avoid fractional pixel shimmer. Support browser resizing, keyboard focus and reliable key release after focus loss. Pause on focus loss and require explicit resume.
+
+Find godot4 or godot and record its version. If needed and permitted, use a project-local official stable binary and matching export templates. Avoid system-wide changes. If a dependency is unavailable, still finish the independent work and give exact recovery commands. Do not silently switch engines.
+
+3. Replaceable assets
+
+Use these five preselected external CC0 packs. Their itch.io pages list no generative AI. Recheck the source and terms before integration. Inspect actual image dimensions, frame order, spacing and filenames instead of guessing.
+
+- Player | Sci-fi Lab Cyborg Platformer | aimen23b via Foozle
+  https://foozlecc.itch.io/sci-fi-lab-cyborg
+- Camp and forest terrain | Critters - Flower Woods | David via Foozle
+  https://foozlecc.itch.io/critters-flower-woods
+- Dunes and mirror terrain | Cave and Desert Tileset | David via Foozle
+  https://foozlecc.itch.io/cave-and-desert-tileset
+- Camp checkpoint | Idylwild's Chromatic Campfires
+  https://idylwild.itch.io/campfires
+- Three collectible crystals | Animated Gems by karsiori
+  https://karsiori.itch.io/free-pixel-art-gem-pack
+
+Look in assets_inbox/ at the workspace or project root for original ZIPs or unpacked files. If missing, try legitimate free downloads from those exact creator pages where accessible. The official free option “No thanks, just take me to the downloads” is fine. Never bypass a paywall, login or access control. Keep the inbox, this prompt, archives and unused files outside the export. If placing assets_inbox/ inside the Godot project, use .gdignore there and copy only the runtime assets into the imported art folder. Never execute downloaded scripts. Keep game assets local at runtime.
+
+If any pack is missing, continue. Reuse an appropriate verified tile or existing animation when possible. Otherwise use an explicitly labeled, developer-only collision inspection mode with engine debug geometry and text identifying missing objects. Keep all mechanics testable. Never ship diagnostic placeholders as game art. List missing downloads and give a repeatable import command or editor procedure. Exclude incomplete debug builds from the submission ZIP.
+
+Use a shared Player scene with a fixed foot origin and an independent collision shape. Keep SpriteFrames, terrain TileSets, region visuals, sprite offsets and animation aliases in editable resources. No texture paths or atlas indices in movement or puzzle code. Changing a sprite sheet must not change jump distance, collisions or checkpoint coordinates. A missing fall or dash animation can reuse an existing pose.
+
+4. Responsive controls
+
+Use InputMap actions. Support A/D and arrow keys, Space to jump, Shift to dash, E to interact or enter a gate, Q for the current region ability, R to retry from the active checkpoint, Escape to pause and F3 for developer diagnostics. Provide Return to Camp and Restart Run in the pause menu. Require confirmation for Restart Run only.
+
+Implement CharacterBody2D movement in the fixed physics loop. Include acceleration, braking, immediate directional response, variable jump height, coyote time, jump buffering, one optional air jump, wall slide, wall jump and a short horizontal dash that stops against solid geometry. Expose the air jump, wall moves and dash as independent test toggles.
+
+Start with 145 px/s run speed, gravity 1000 px/s², jump speed 310 px/s upward, 100 ms coyote time, 120 ms jump buffer, and a 300 px/s dash for 110 ms. Tune against actual playtests. Store values in one MovementConfig resource. A buffered jump must fire only once. A coyote jump counts as a ground jump. Sliding against a wall must not refill the dash. Reset air resources on landing. Never tie physics to animation length or rendering FPS.
+
+5. Four playable areas
+
+THE CAMP
+Spawn beside the campfire. Include a safe flat sprint lane, steps, short and long gaps with a safe lower return path, and two walls for practicing wall jumps. Add three clearly labeled gates accessible in any order. Show the available controls, region names and collected count out of three. Return to a safe position next to the correct gate without immediately entering it again. Let players repeat completed regions. After all three crystals are collected, show 3/3 and keep free play available.
+
+TIMEWORN FOREST | Delay
+Keep movement immediate. E at a switch starts a visible 3-second countdown. A bridge then becomes visible and solid for 4 seconds before retracting. Ignore repeated activations while pending or active. Keep the switch accessible after failure. Use the same state to drive rendering and collision. Avoid trapping a player when the bridge appears. Include a safe checkpoint and a reachable crystal past the crossing. Verify that the full movement kit cannot simply skip the required switch.
+
+ECHOING DUNES | Replay
+Record the last 6 seconds in a bounded ring buffer of 360 physics samples. Store actual position, facing, animation and frame. Q freezes a copy of the available history and plays it once from oldest to newest while the player keeps moving. Show available history and playback time. Allow only one echo and ignore Q during playback. Use a separate non-solid sensor for the echo. It may activate designated plates only. It cannot collect, die, push, trigger travel or interact with the UI.
+
+Use two separated floor plates. Either body can hold either plate, but opening requires the player and the echo on distinct plates at the same time. Latch the door open for that attempt. A valid solution is to remain on plate A for six seconds, press Q, then run to B while the echo holds A. Make that run comfortably shorter than the replay. Clear stale occupancy on replay end, reset and exit.
+
+MIRROR FRACTURE | Shift
+Build two hand-editable collision layers A and B in the same coordinates, with shared safe floors. Q swaps the active layer on a physics tick, even in midair. Show inactive platforms faintly with collision disabled. Display the active layer letter. Preserve player position and velocity. Before switching, test the player shape against newly solid geometry. Reject an embedding swap with clear feedback and no partial state changes. Mere contact with a surface is safe. Require at least one midair switch and provide a safe retry. Place the checkpoint on common ground.
+
+6. Shared state and testing
+
+Use one source of truth for session progress keyed by region ID. Award each crystal once. Death, retry, revisits and scene transitions keep collected crystals. Restart Run clears them. Keep the region exit accessible after collection. Each region has a way back to Camp even before completion. Reset transient timers, ghosts, plate overlaps, world layers and velocity on retry or travel. Pause freezes all gameplay clocks. Prevent stale callbacks from affecting the next scene.
+
+Keep levels directly editable as separate .tscn files. Use reusable components, named collision layers and signals. Avoid a giant controller or hard-coded map coordinates in player logic. F3 should show velocity, grounded state, air jump and dash availability, checkpoint, current region, active timer, echo samples or layer as appropriate. In development, provide quick region loading and movement tuning. Disable cheats in release exports. Keep the same normal movement settings across the four areas. Provide a short on-screen functional cue for each interaction using existing UI controls.
+
+7. Verify and deliver
+
+- Import the project headlessly, check scripts and load every scene. Provide runnable regression tests with a failing exit code on errors. Test bridge timing, repeated presses, paused timers, echo buffer wrap and immutability, plate cleanup, blocked swaps, preserved velocity, retry and crystal deduplication.
+- Exercise the real controls and collisions through Camp, all three challenges and back to Camp. Verify the 3/3 loop without cheats. Try different visit orders, falls, pauses, focus changes and retries. Compare motion and timing at 30, 60 and 120 render FPS when possible. Fix failures, rerun tests and distinguish automated checks from manual playtests.
+- Create a single-threaded Web export preset with threads disabled. If dependencies and assets are available, export into a clean build/web/ folder, serve over local HTTP and test in a fresh browser tab. Check startup, keyboard input, scene transitions, missing resources and console errors. Package only the web build as DESYNC-starter-web.zip with index.html at the ZIP root. Never include source archives, earlier artwork or previous builds. If only the development diagnostics mode is possible, still export and test a clearly marked internal Web build when the templates permit it. Keep it separate from release output.
+- Provide a short README with exact Linux commands for opening, testing, exporting and serving the project. Include controls, scene locations, movement tuning, asset replacement steps and any unresolved issues. Provide ASSET_CREDITS.md with the actual packs used, creators, source links, licenses, local mappings and modifications. Keep missing packs separate. Add a technical AI-use log for the team's disclosure review.
+- Finish with a concise report of files created, exact launch steps, tests passed, tests you could not run, missing inputs and any submission blockers. Never claim a build ran or passed if it did not.
+
+Start implementation now. Prioritize a reliable controller and a complete playable loop over extra features.

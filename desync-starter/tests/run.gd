@@ -1,0 +1,28 @@
+extends SceneTree
+
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(ok: bool, description: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL ", description)
+
+func run() -> void:
+	check(Engine.physics_ticks_per_second == 60, "60 Hz")
+	var expected := [KEY_A, KEY_LEFT, KEY_D, KEY_RIGHT, KEY_SPACE, KEY_SHIFT, KEY_E, KEY_Q, KEY_R, KEY_ESCAPE, KEY_F3]
+	var actual := []
+	for action in GameInput.ACTIONS + [&"pause", &"debug_toggle"]:
+		for event in InputMap.action_get_events(action):
+			actual.append(event.keycode)
+	check(actual == expected, "InputMap %s expected %s" % [actual, expected])
+	var app := preload("res://app/main.tscn").instantiate()
+	root.add_child(app)
+	await physics_frame
+	app.free()
+	print("RESULT checks=", checks, " failures=", failures)
+	quit(int(failures > 0))

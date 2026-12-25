@@ -1,0 +1,6 @@
+.tools/
+assets_inbox/
+build/
+.godot/
+export_credentials.cfg
+*.tmp

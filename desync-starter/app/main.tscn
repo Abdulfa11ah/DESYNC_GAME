@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://app/main.gd" id="1"]
+[ext_resource type="Script" path="res://app/game_input.gd" id="2"]
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="GameInput" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="WorldSlot" type="Node2D" parent="."]
+process_mode = 1
+
+[node name="Interface" type="CanvasLayer" parent="."]
