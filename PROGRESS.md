@@ -40,3 +40,9 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Recorded 360 fixed-tick transforms and poses in a ring, copied independent playback snapshots, and evaluated the two foot sensors against plate shapes. The last sample remains visible for one tick and expires before the next occupancy evaluation.
 - 55 checks passed including 1,100 inserts and overwrite, partial and empty history, held plate identity, reverse solution, repeated Q, latch and reset. A simulated player recorded six seconds on A and ran through the unlocked door to the crystal.
 - Remaining systems are Mirror, final UI, integration testing and Web delivery.
+
+## Phase 7 — Mirror
+
+- Added two static, separately editable collision groups, a shared checkpoint and a mask swap after positive-area shape validation. Added full-height complementary barriers to require midair switching.
+- 65 checks passed. Rejected partial/full overlap, accepted exact border contact, preserved velocity, dash time and charges. Real bodies failed early and no-switch approaches and collected after a midair switch.
+- Reviewed all four scenes graphically. Move the Forest tree sprites from a fixed backdrop onto supported terrain during integration. UI and full-run checks remain.
