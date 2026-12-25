@@ -40,6 +40,9 @@ func run() -> void:
 		for i in 60: view.advance(-1, pose, 1.0/60)
 		check(view.sprite.animation == (&"run" if pose == &"dash" else pose) and view.sprite.flip_h, pose)
 	view.free()
+	if "--sweep" in OS.get_cmdline_user_args():
+		await preload("res://tests/test_crossing.gd").new().test(self)
+	await preload("res://tests/test_delay.gd").new().test(self)
 	await preload("res://tests/test_movement.gd").new().test(self)
 	print("RESULT checks=", checks, " failures=", failures)
 	quit(int(failures > 0))

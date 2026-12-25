@@ -28,3 +28,9 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Added four level scenes, independent TileMapLayer and StaticBody2D geometry, reusable gates, checkpoint, fall and collectible zones. Reused one zone bounds script instead of four copies of identical rectangle tests.
 - Verified navigation to and from each region, return separation and nonempty tile maps. 37 checks passed. Desktop visual inspection caught a partly offscreen gate prompt, now repositioned. Development quick loading is grouped with the Phase 8 overlay.
 - Remaining work includes all three regional challenges, final UI, real-input runs and browser delivery.
+
+## Phase 5 — Forest
+
+- One state controls the bridge visibility and collision mask. If the player intersects the appearing bridge, wait at zero until clear before starting all 240 active ticks.
+- 48 checks passed including the optional --sweep. Verified 180/240 ticks, spam, pause, occupied activation, retry and real-body collection across the active bridge. Of 180 sampled jump/air-jump/dash timings the furthest closed-bridge run reached 287.75 px before a fall against a 352 px gap. This is a sampled check, not an exhaustive proof.
+- Dunes, Mirror, pause UI and end-to-end tests remain.
