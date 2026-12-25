@@ -19,6 +19,7 @@ var inspecting := false
 var web_focus_callback: JavaScriptObject
 
 func _ready() -> void:
+	_fit_window()
 	menu.resume_requested.connect(pause.bind(false))
 	menu.return_requested.connect(return_to_camp)
 	menu.restart_confirmed.connect(restart)
@@ -148,3 +149,16 @@ func _browser_blur(args: Array) -> void:
 	if args[0].type == "visibilitychange" and not JavaScriptBridge.get_interface("document").hidden:
 		return
 	pause(true)
+
+func _process(_delta: float) -> void:
+	# The root viewport stays 480x270 during Web resizes, so size_changed can be silent.
+	_fit_window()
+
+func _fit_window() -> void:
+	var window := get_window()
+	var logical := window.content_scale_size
+	var available := DisplayServer.window_get_size()
+	var too_small := available.x < logical.x or available.y < logical.y
+	var mode := Window.CONTENT_SCALE_STRETCH_FRACTIONAL if too_small else Window.CONTENT_SCALE_STRETCH_INTEGER
+	if window.content_scale_stretch != mode:
+		window.content_scale_stretch = mode

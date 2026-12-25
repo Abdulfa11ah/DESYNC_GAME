@@ -15,6 +15,7 @@ script = ExtResource("2")
 process_mode = 1
 
 [node name="Interface" type="CanvasLayer" parent="."]
+layer = 2
 
 [node name="HUD" parent="Interface" instance=ExtResource("hud")]
 [node name="Pause" parent="Interface" instance=ExtResource("pause")]

@@ -189,22 +189,25 @@ title = "Mirror Fracture"
 position = Vector2(372, 192)
 
 
-[node name="Controls1" type="Label" parent="."]
+[node name="Instructions" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Controls1" type="Label" parent="Instructions"]
 offset_left = 10.0
-offset_top = 56
+offset_top = 25
 offset_right = 470.0
-offset_bottom = 72
+offset_bottom = 41
 theme_override_font_sizes/font_size = 11
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0,0,0,1)
 horizontal_alignment = 1
 text = "A / D or arrows   Move      Space   Jump / air jump      Shift   Dash"
 
-[node name="Controls2" type="Label" parent="."]
+[node name="Controls2" type="Label" parent="Instructions"]
 offset_left = 10.0
-offset_top = 74
+offset_top = 42
 offset_right = 470.0
-offset_bottom = 90
+offset_bottom = 58
 theme_override_font_sizes/font_size = 11
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0,0,0,1)
@@ -235,9 +238,9 @@ text = "Jump again in air"
 
 [node name="WallTip" type="Label" parent="."]
 offset_left = 1326.0
-offset_top = 54
+offset_top = 69
 offset_right = 1466.0
-offset_bottom = 70
+offset_bottom = 85
 theme_override_font_sizes/font_size = 10
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0,0,0,1)
