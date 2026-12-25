@@ -23,6 +23,14 @@ func run() -> void:
 	var app := preload("res://app/main.tscn").instantiate()
 	root.add_child(app)
 	await physics_frame
+	for id in RunState.REGIONS:
+		app.travel(id)
+		await process_frame
+		check(app.area.id == id and app.area.get_node("Terrain/Tiles").get_used_cells().size() > 0, "enter " + id)
+		app.travel(&"camp")
+		await process_frame
+		check(app.area.id == &"camp" and app.session.checkpoint == id, "return to " + id)
+		check(not app.area.get_node("Gates").get_node(NodePath(id)).contains(app.area.player.bounds()), "outside gate")
 	app.free()
 	for asset in ["flower_woods_tileset","cave_desert_tileset","campfire_frames","crystal_frames"]:
 		check(load("res://visuals/" + asset + ".tres") != null, asset)

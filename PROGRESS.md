@@ -22,3 +22,9 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - All five free downloads succeeded. Verified ZIP integrity, creator license metadata, included readmes, image sizes and frame order. Recorded SHA-256 and a terrain author-name discrepancy in ASSET_CREDITS.md. Current pages and archive terms agree on CC0.
 - Kept runtime PNG bytes unchanged. Atlas regions, facing, pose aliases and offsets live outside movement code. No fallback artwork or audio.
 - Godot import and all 28 resource, pose and physics checks passed. World placement and visual review pending.
+
+## Phase 4 — Camp and scene ownership
+
+- Added four level scenes, independent TileMapLayer and StaticBody2D geometry, reusable gates, checkpoint, fall and collectible zones. Reused one zone bounds script instead of four copies of identical rectangle tests.
+- Verified navigation to and from each region, return separation and nonempty tile maps. 37 checks passed. Desktop visual inspection caught a partly offscreen gate prompt, now repositioned. Development quick loading is grouped with the Phase 8 overlay.
+- Remaining work includes all three regional challenges, final UI, real-input runs and browser delivery.
