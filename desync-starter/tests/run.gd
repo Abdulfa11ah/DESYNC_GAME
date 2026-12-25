@@ -20,6 +20,7 @@ func run() -> void:
 		for event in InputMap.action_get_events(action):
 			actual.append(event.keycode)
 	check(actual == expected, "InputMap %s expected %s" % [actual, expected])
+	preload("res://tests/test_scenes.gd").new().test(self)
 	var app := preload("res://app/main.tscn").instantiate()
 	root.add_child(app)
 	await physics_frame

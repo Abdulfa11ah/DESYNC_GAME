@@ -7,6 +7,7 @@ enum State { GROUNDED, RISING, FALLING, WALL_SLIDE, DASH }
 var state := State.FALLING
 var facing := 1
 var grounded := false
+var first_step := true
 var wall_side := 0
 var last_push_side := 0
 var air_ready := true
@@ -72,6 +73,9 @@ func _walk(axis: int, dt: float) -> void:
 	velocity.x = move_toward(velocity.x, axis * config.speed, rate * dt)
 
 func simulate(frame: Dictionary, dt: float) -> void:
+	if first_step:
+		grounded = _supported()
+		first_step = false
 	var axis: int = frame.get("axis", 0)
 	if frame.get("jump", false):
 		buffered = config.buffer_seconds

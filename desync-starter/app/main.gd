@@ -16,6 +16,7 @@ var pending := false
 @onready var menu := $Interface/Pause
 var debug_panel
 var inspecting := false
+var web_focus_callback: JavaScriptObject
 
 func _ready() -> void:
 	menu.resume_requested.connect(pause.bind(false))
@@ -33,6 +34,8 @@ func _ready() -> void:
 			warning.add_theme_font_size_override("font_size", 11)
 			$Interface.add_child(warning)
 	_load_area(&"camp", &"Entry")
+	if OS.has_feature("web"):
+		_bind_browser_focus()
 
 func _load_area(id: StringName, marker: StringName) -> void:
 	var incoming: PlayArea = AREAS[id].instantiate()
@@ -131,3 +134,17 @@ func refresh() -> void:
 	$Interface/HUD.refresh(area, session.crystals.size())
 	if debug_panel and debug_panel.visible:
 		debug_panel.refresh(area, session.checkpoint)
+
+# Some browsers suspend animation frames before the engine sees focus loss.
+# Listen to tab and canvas events directly, and never resume from a focus event.
+func _bind_browser_focus() -> void:
+	web_focus_callback = JavaScriptBridge.create_callback(_browser_blur)
+	var window := JavaScriptBridge.get_interface("window")
+	window.addEventListener("blur", web_focus_callback)
+	window.document.addEventListener("visibilitychange", web_focus_callback)
+	window.document.getElementById("canvas").addEventListener("blur", web_focus_callback)
+
+func _browser_blur(args: Array) -> void:
+	if args[0].type == "visibilitychange" and not JavaScriptBridge.get_interface("document").hidden:
+		return
+	pause(true)

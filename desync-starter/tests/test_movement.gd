@@ -42,7 +42,6 @@ func test(t) -> void:
 	p.position.x = 132
 	await step({"axis":1,"dash":true})
 	for i in 7: await step({"axis":1})
-	print("wall ",p.position,p.velocity,p.wall_side)
 	t.check(p.position.x <= 144 and p.velocity.x == 0, "dash hits wall")
 	p.position = Vector2(143.9,-90)
 	p.grounded = false
@@ -56,7 +55,9 @@ func test(t) -> void:
 	p.position = Vector2(-199,0)
 	p.velocity = Vector2.ZERO
 	for i in 10: await step()
-	while p.grounded: await step({"axis":-1})
+	for i in 20:
+		await step({"axis":-1})
+		if not p.grounded: break
 	for i in 5: await step()
 	await step({"jump":true,"jump_held":true})
 	t.check(p.air_ready and p.velocity.y == -310, "last coyote tick uses ground jump")
@@ -67,4 +68,22 @@ func test(t) -> void:
 	for i in 4: await step({"jump_held":true})
 	t.check(p.velocity.y < 0 and p.buffered == 0, "buffer fires once on landing")
 	print("Movement apex=", apex, " dash=33 (checked)")
+	fixture.free()
+	fixture = preload("res://tests/fixtures/movement_fixture.tscn").instantiate()
+	tree.root.add_child(fixture)
+	p = fixture.get_node("Player")
+	p.config = p.config.duplicate()
+	await step({"jump":true,"jump_held":true})
+	t.check(p.air_ready and p.velocity.y < 0, "spawn-frame jump from supported feet")
+	p.config.enable_dash = false
+	p.config.enable_air_jump = false
+	p.config.enable_wall = false
+	await step({"dash":true,"jump":true,"jump_held":true})
+	t.check(p.dash_left == 0 and p.air_ready, "independent capability switches")
+	for i in 45: await step()
+	t.check(p.buffered == 0 and p.grounded, "expired jump press cannot relaunch")
+	p.position = Vector2(-199,0)
+	for i in 16: await step({"axis":-1})
+	await step({"jump":true,"jump_held":true})
+	t.check(p.velocity.y > 0, "outside coyote window")
 	fixture.free()

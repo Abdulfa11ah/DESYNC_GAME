@@ -53,3 +53,10 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Added opt-in diagnostic labels and engine collision geometry for development inspection. Release preset includes only the main scene and dependencies.
 - 196 checks passed, including six visit orders with fixture positioning, safe reset, deduplication, focus and resume, confirmation and debug controls. Full input-only verification remains.
 - The large official download stopped at 962 MiB, then resumed via HTTP Range. No unverified templates used.
+
+## Phase 9 — System tests and fixes
+
+- Added verify.sh, every-scene validation and controller-only keyboard routes in two orders. All 20 scenes loaded. 327 checks including sweep passed. First-frame support detection now preserves the air jump on an immediate spawn jump. Moved the forest tree frames onto supported ground.
+- Six fixed-cadence runs finished at 2,345 physics ticks forward and 2,379 reverse. Three real graphical runs at measured 30/60/120 FPS reached 3/3 in 2,345 ticks each. These were automated tests, not human feel reviews.
+- Template archive resumed successfully and matched its official SHA-256. The first debug PCK omitted script references with the selected-scene preset. Switched to all resources with explicit test and developer exclusions. The hidden engine splash now references a verified local sheet and an empty favicon avoids an unrelated 404.
+- Chromium initially resumed motion on tab switching. Added browser visibility, window and canvas focus-loss listeners. Retest showed explicit pause at x=144 and stopped at x=148 after resume. Internal export loaded under WebGL 2 with no console errors. Release packaging, full browser verification and documentation remain.
