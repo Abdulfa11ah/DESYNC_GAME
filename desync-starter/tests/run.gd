@@ -24,6 +24,14 @@ func run() -> void:
 	root.add_child(app)
 	await physics_frame
 	app.free()
+	for asset in ["flower_woods_tileset","cave_desert_tileset","campfire_frames","crystal_frames"]:
+		check(load("res://visuals/" + asset + ".tres") != null, asset)
+	var view := preload("res://player/player_view.tscn").instantiate()
+	root.add_child(view)
+	for pose in [&"run", &"idle", &"jump", &"double_jump", &"fall", &"wall_slide", &"dash"]:
+		for i in 60: view.advance(-1, pose, 1.0/60)
+		check(view.sprite.animation == (&"run" if pose == &"dash" else pose) and view.sprite.flip_h, pose)
+	view.free()
 	await preload("res://tests/test_movement.gd").new().test(self)
 	print("RESULT checks=", checks, " failures=", failures)
 	quit(int(failures > 0))

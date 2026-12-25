@@ -16,3 +16,9 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Implemented configurable run, variable jumps, coyote and buffer windows, wall slide and push, and a fractional final dash step. All three advanced moves have separate toggles.
 - Godot retained floor contact at vertical walls in the collision fixture. Disabled floor snap and floor blocking on walls for this rectangle-only project, added ground dash support probes and stopped residual velocity into walls.
 - 17 checks passed after reproducing and fixing the contact failures. Observed apex about 50.74 px and dash travel 33 px. Region geometry and full movement bypass checks remain for integration.
+
+## Phase 3 — Assets
+
+- All five free downloads succeeded. Verified ZIP integrity, creator license metadata, included readmes, image sizes and frame order. Recorded SHA-256 and a terrain author-name discrepancy in ASSET_CREDITS.md. Current pages and archive terms agree on CC0.
+- Kept runtime PNG bytes unchanged. Atlas regions, facing, pose aliases and offsets live outside movement code. No fallback artwork or audio.
+- Godot import and all 28 resource, pose and physics checks passed. World placement and visual review pending.

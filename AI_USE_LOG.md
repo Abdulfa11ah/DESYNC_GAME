@@ -7,3 +7,4 @@
 
 This log records technical work for human disclosure review. The team retains creative decisions, eligibility review and submission.
 - Phase 2. Implement fixed-step platforming and movement regression fixture.
+- Phase 3. Integrate verified CC0 sheets, tile resources and physics-timed actor views.

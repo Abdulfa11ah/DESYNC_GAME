@@ -1,0 +1,11 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://player/player_view.gd" id="script"]
+[ext_resource type="Resource" path="res://visuals/player_visual.tres" id="config"]
+[ext_resource type="SpriteFrames" path="res://visuals/player_frames.tres" id="frames"]
+[node name="View" type="Node2D"]
+script = ExtResource("script")
+appearance = ExtResource("config")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = ExtResource("frames")
+animation = &"idle"

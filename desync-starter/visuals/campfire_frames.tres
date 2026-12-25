@@ -1,0 +1,24 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://art/campfire/campfires.png" id="fire"]
+
+[sub_resource type="AtlasTexture" id="fire_0"]
+atlas = ExtResource("fire")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="fire_1"]
+atlas = ExtResource("fire")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="fire_2"]
+atlas = ExtResource("fire")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="fire_3"]
+atlas = ExtResource("fire")
+region = Rect2(144, 144, 48, 48)
+
+[resource]
+animations = [{"name": &"fire", "speed": 9, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("fire_0")},
+{"duration": 1.0, "texture": SubResource("fire_1")},
+{"duration": 1.0, "texture": SubResource("fire_2")},
+{"duration": 1.0, "texture": SubResource("fire_3")}]}]
