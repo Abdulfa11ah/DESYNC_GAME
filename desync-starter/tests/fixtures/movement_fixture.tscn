@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1"]
+[sub_resource type="RectangleShape2D" id="ground"]
+size = Vector2(400, 32)
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(12, 240)
+[node name="Fixture" type="Node2D"]
+[node name="World" type="StaticBody2D" parent="."]
+collision_mask = 0
+[node name="Floor" type="CollisionShape2D" parent="World"]
+position = Vector2(0, 16)
+shape = SubResource("ground")
+[node name="Wall" type="CollisionShape2D" parent="World"]
+position = Vector2(156, -120)
+shape = SubResource("wall")
+[node name="Player" parent="." instance=ExtResource("1")]

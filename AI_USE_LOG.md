@@ -6,3 +6,4 @@
 - Phase 1. Configured the local editor, project, input, runtime contracts, test harness and Web presets.
 
 This log records technical work for human disclosure review. The team retains creative decisions, eligibility review and submission.
+- Phase 2. Implement fixed-step platforming and movement regression fixture.

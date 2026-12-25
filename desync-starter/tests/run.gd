@@ -24,5 +24,6 @@ func run() -> void:
 	root.add_child(app)
 	await physics_frame
 	app.free()
+	await preload("res://tests/test_movement.gd").new().test(self)
 	print("RESULT checks=", checks, " failures=", failures)
 	quit(int(failures > 0))

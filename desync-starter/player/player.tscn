@@ -1,0 +1,17 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://player/movement_default.tres" id="2"]
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(12, 24)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+floor_snap_length = 0.0
+floor_block_on_wall = false
+collision_mask = 1
+script = ExtResource("1")
+config = ExtResource("2")
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("body")
