@@ -14,7 +14,7 @@ func check(ok: bool, description: String) -> void:
 
 func run() -> void:
 	check(Engine.physics_ticks_per_second == 60, "60 Hz")
-	var expected := [KEY_A, KEY_LEFT, KEY_D, KEY_RIGHT, KEY_SPACE, KEY_SHIFT, KEY_E, KEY_Q, KEY_R, KEY_ESCAPE, KEY_F3]
+	var expected := [KEY_A, KEY_LEFT, KEY_D, KEY_RIGHT, KEY_SPACE, KEY_SHIFT, KEY_E, KEY_Q, KEY_R, KEY_F, KEY_J, KEY_K, KEY_ESCAPE, KEY_F3]
 	var actual := []
 	for action in GameInput.ACTIONS + [&"pause", &"debug_toggle"]:
 		for event in InputMap.action_get_events(action):
@@ -47,6 +47,9 @@ func run() -> void:
 	await preload("res://tests/test_replay.gd").new().test(self)
 	await preload("res://tests/test_reality.gd").new().test(self)
 	await preload("res://tests/test_progress.gd").new().test(self)
+	await preload("res://tests/core/test_host.gd").new().test(self)
+	await preload("res://tests/test_timeline.gd").new().test(self)
+	await preload("res://tests/test_depths.gd").new().test(self)
 	await preload("res://tests/test_movement.gd").new().test(self)
 	print("RESULT checks=", checks, " failures=", failures)
 	quit(int(failures > 0))

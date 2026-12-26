@@ -4,13 +4,18 @@ const AREAS = {
 	&"camp": preload("res://world/camp.tscn"),
 	&"forest": preload("res://world/timeworn_forest.tscn"),
 	&"dunes": preload("res://world/echoing_dunes.tscn"),
-	&"mirror": preload("res://world/mirror_fracture.tscn")
+	&"mirror": preload("res://world/mirror_fracture.tscn"),
+	&"clockwork": preload("res://world/clockwork_ruins.tscn"),
+	&"depths": preload("res://regions/depths/depths_greybox.tscn"),
+	&"timeline": preload("res://regions/timeline/b/timeline_full.tscn"),
+	&"core": preload("res://regions/core/a/core_a.tscn")
 }
 const DEFAULT_CONFIG := preload("res://player/movement_default.tres")
 var tuning: MovementConfig = DEFAULT_CONFIG.duplicate()
 var session := RunState.new()
 var area: PlayArea
 var pending := false
+var transfer: Node
 @onready var controls: GameInput = $GameInput
 
 @onready var menu := $Interface/Pause
@@ -23,7 +28,7 @@ func _ready() -> void:
 	menu.resume_requested.connect(pause.bind(false))
 	menu.return_requested.connect(return_to_camp)
 	menu.restart_confirmed.connect(restart)
-	if OS.is_debug_build():
+	if OS.is_debug_build() and ResourceLoader.exists("res://dev/debug_overlay.tscn"):
 		debug_panel = load("res://dev/debug_overlay.tscn").instantiate()
 		$Interface.add_child(debug_panel)
 		inspecting = "--inspection" in OS.get_cmdline_user_args()
@@ -41,6 +46,14 @@ func _ready() -> void:
 func _load_area(id: StringName, marker: StringName) -> void:
 	var incoming: PlayArea = AREAS[id].instantiate()
 	if not incoming.get_node("Spawns").has_node(NodePath(marker)):
+		if transfer:
+			incoming.free()
+			transfer.transfer_failed()
+			transfer = null
+			session.rescue_pending = false
+			pending = false
+			push_warning("Rescue interrupted. Restore Camp/Spawns/from_core.")
+			return
 		push_error("Missing marker %s in %s" % [marker, id])
 		marker = &"Entry"
 	controls.clear()
@@ -51,7 +64,14 @@ func _load_area(id: StringName, marker: StringName) -> void:
 	session.checkpoint = marker
 	area = incoming
 	$WorldSlot.add_child(area)
+	if id == &"core":
+		area.set("begin_return", begin_rescue_return)
 	area.enter(session, tuning)
+	if transfer:
+		# The outgoing rescue node remains alive until the deferred free.
+		transfer.acknowledge_arrival()
+		session.rescue_arrived = true
+		transfer = null
 	if inspecting:
 		for item in ["Player", "Crystal", "Echo", "Campfire", "Bridge", "Door", "RealityA", "RealityB"]:
 			var target := area.get_node_or_null(NodePath(item))
@@ -77,14 +97,46 @@ func _collect(id: StringName) -> void:
 func queue_area(id: StringName, marker: StringName) -> void:
 	if pending:
 		return
+	if id == &"core" and not session.can_enter_core():
+		return
+	if not AREAS.has(id):
+		push_warning("Unknown area: %s" % id)
+		return
 	pending = true
 	_load_area.call_deferred(id, marker)
 
 func travel(id: StringName) -> void:
 	var marker := &"Entry"
 	if id == &"camp" and session.region != &"camp":
-		marker = session.region
+		marker = &"from_core" if session.region == &"core" else session.region
+	elif id == &"clockwork" and session.region == &"depths" and session.has_flag(&"drain_open"):
+		marker = &"from_depths"
+	elif id == &"depths" and session.region == &"clockwork" and session.has_flag(&"drain_open"):
+		marker = &"from_clockwork"
+	elif id == &"timeline":
+		if session.has_flag(&"timeline.summit"):
+			marker = &"Summit"
+		elif session.has_flag(&"timeline.crossed"):
+			marker = &"Crossed"
+	elif id == &"core":
+		marker = session.core_entry()
 	queue_area(id, marker)
+
+func begin_rescue_return() -> bool:
+	if pending or session.region != &"core" or not session.can_enter_core():
+		return false
+	var section = area.mechanic.get("mounted")
+	if not section or not section.opened or not session.has_flag(&"core.door"):
+		return false
+	var rescue = section.rescue
+	if not rescue.pending or not rescue.found or not rescue.others_clear:
+		return false
+	if not rescue.EVACUEES.all(func(id): return rescue.crossed.has(id)):
+		return false
+	transfer = rescue
+	session.rescue_pending = true
+	queue_area(&"camp", &"from_core")
+	return true
 
 func retry() -> void:
 	queue_area(session.region, session.checkpoint)
@@ -120,6 +172,8 @@ func return_to_camp() -> void:
 	travel(&"camp")
 
 func restart() -> void:
+	if pending:
+		return
 	pause(false)
 	session = RunState.new()
 	tuning = DEFAULT_CONFIG.duplicate()
@@ -132,7 +186,7 @@ func _physics_process(dt: float) -> void:
 	refresh()
 
 func refresh() -> void:
-	$Interface/HUD.refresh(area, session.crystals.size())
+	$Interface/HUD.refresh(area, session.crystals.size(), session.has_crystal(&"timeline"), session.has_crystal(&"sound"))
 	if debug_panel and debug_panel.visible:
 		debug_panel.refresh(area, session.checkpoint)
 

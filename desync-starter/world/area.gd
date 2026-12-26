@@ -62,12 +62,15 @@ func step(frame: Dictionary, dt: float) -> void:
 		crystal.hide()
 		crystal_collected.emit(id)
 	for gate in $Gates.get_children():
-		if gate.contains(body):
+		if gate.visible and gate.contains(body):
 			prompt = "E  Enter " + gate.title
 			if frame.get("interact", false):
-				travel_requested.emit(gate.destination)
+				use_gate(gate.destination)
 				return
 	follow()
+
+func use_gate(destination: StringName) -> void:
+	travel_requested.emit(destination)
 
 func status() -> String:
 	if not prompt.is_empty():

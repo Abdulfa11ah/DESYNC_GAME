@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://regions/clockwork/clockwork_area.gd" id="area"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/b/giant_clock.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://world/components/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="Script" path="res://world/solid_group.gd" id="solid"]
+[ext_resource type="Script" path="res://regions/clockwork/clockwork_controller.gd" id="3"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/a/clock_field.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/a/clocked_mover.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://world/components/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://world/components/fall_zone.tscn" id="fall"]
+[ext_resource type="Texture2D" path="res://art/cave_desert/underground5.png" id="bg"]
+[ext_resource type="Texture2D" path="res://art/cave_desert/underground3.png" id="mid"]
+[ext_resource type="TileSet" path="res://visuals/cave_desert_tileset.tres" id="terrain"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(544, 48)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(16, 768)
+
+[sub_resource type="RectangleShape2D" id="ceiling"]
+size = Vector2(1152, 16)
+
+[sub_resource type="RectangleShape2D" id="fa"]
+size = Vector2(80, 86)
+
+[sub_resource type="RectangleShape2D" id="fg"]
+size = Vector2(80, 30)
+
+[sub_resource type="RectangleShape2D" id="fb"]
+size = Vector2(90, 40)
+
+[sub_resource type="RectangleShape2D" id="fo"]
+size = Vector2(90, 40)
+
+[node name="Clockwork" type="Node2D"]
+script = ExtResource("area")
+id = &"clockwork"
+title = "Clockwork Ruins"
+width = 1152
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="Background" type="Sprite2D" parent="Backdrop"]
+position = Vector2(240, 135)
+texture = ExtResource("bg")
+
+[node name="Middle" type="Sprite2D" parent="Backdrop"]
+position = Vector2(240, 135)
+texture = ExtResource("mid")
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("solid")
+
+[node name="Floor" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(272, 264)
+shape = SubResource("floor")
+
+[node name="Left" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(-8, 128)
+shape = SubResource("wall")
+
+[node name="Right" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(1160, 128)
+shape = SubResource("wall")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(576, -8)
+shape = SubResource("ceiling")
+
+[node name="Tiles" type="TileMapLayer" parent="Terrain"]
+collision_enabled = false
+tile_set = ExtResource("terrain")
+tile_map_data = PackedByteArray("AAAAAA8AAAA2AAAAAAAAABAAAAA2AAEAAAAAABEAAAA2AAIAAAABAA8AAAA2AAAAAAABABAAAAA2AAEAAAABABEAAAA2AAIAAAACAA8AAAA2AAAAAAACABAAAAA2AAEAAAACABEAAAA2AAIAAAADAA8AAAA2AAAAAAADABAAAAA2AAEAAAADABEAAAA2AAIAAAAEAA8AAAA2AAAAAAAEABAAAAA2AAEAAAAEABEAAAA2AAIAAAAFAA8AAAA2AAAAAAAFABAAAAA2AAEAAAAFABEAAAA2AAIAAAAGAA8AAAA2AAAAAAAGABAAAAA2AAEAAAAGABEAAAA2AAIAAAAHAA8AAAA2AAAAAAAHABAAAAA2AAEAAAAHABEAAAA2AAIAAAAIAA8AAAA2AAAAAAAIABAAAAA2AAEAAAAIABEAAAA2AAIAAAAJAA8AAAA2AAAAAAAJABAAAAA2AAEAAAAJABEAAAA2AAIAAAAKAA8AAAA2AAAAAAAKABAAAAA2AAEAAAAKABEAAAA2AAIAAAALAA8AAAA2AAAAAAALABAAAAA2AAEAAAALABEAAAA2AAIAAAAMAA8AAAA2AAAAAAAMABAAAAA2AAEAAAAMABEAAAA2AAIAAAANAA8AAAA2AAAAAAANABAAAAA2AAEAAAANABEAAAA2AAIAAAAOAA8AAAA2AAAAAAAOABAAAAA2AAEAAAAOABEAAAA2AAIAAAAPAA8AAAA2AAAAAAAPABAAAAA2AAEAAAAPABEAAAA2AAIAAAAQAA8AAAA2AAAAAAAQABAAAAA2AAEAAAAQABEAAAA2AAIAAAARAA8AAAA2AAAAAAARABAAAAA2AAEAAAARABEAAAA2AAIAAAASAA8AAAA2AAAAAAASABAAAAA2AAEAAAASABEAAAA2AAIAAAATAA8AAAA2AAAAAAATABAAAAA2AAEAAAATABEAAAA2AAIAAAAUAA8AAAA2AAAAAAAUABAAAAA2AAEAAAAUABEAAAA2AAIAAAAVAA8AAAA2AAAAAAAVABAAAAA2AAEAAAAVABEAAAA2AAIAAAAWAA8AAAA2AAAAAAAWABAAAAA2AAEAAAAWABEAAAA2AAIAAAAXAA8AAAA2AAAAAAAXABAAAAA2AAEAAAAXABEAAAA2AAIAAAAYAA8AAAA2AAAAAAAYABAAAAA2AAEAAAAYABEAAAA2AAIAAAAZAA8AAAA2AAAAAAAZABAAAAA2AAEAAAAZABEAAAA2AAIAAAAaAA8AAAA2AAAAAAAaABAAAAA2AAEAAAAaABEAAAA2AAIAAAAbAA8AAAA2AAAAAAAbABAAAAA2AAEAAAAbABEAAAA2AAIAAAAcAA8AAAA2AAAAAAAcABAAAAA2AAEAAAAcABEAAAA2AAIAAAAdAA8AAAA2AAAAAAAdABAAAAA2AAEAAAAdABEAAAA2AAIAAAAeAA8AAAA2AAAAAAAeABAAAAA2AAEAAAAeABEAAAA2AAIAAAAfAA8AAAA2AAAAAAAfABAAAAA2AAEAAAAfABEAAAA2AAIAAAAgAA8AAAA2AAAAAAAgABAAAAA2AAEAAAAgABEAAAA2AAIAAAAhAA8AAAA2AAAAAAAhABAAAAA2AAEAAAAhABEAAAA2AAIAAAA=")
+
+[node name="Fields" type="Node2D" parent="."]
+position = Vector2(64, 0)
+
+[node name="Fast" parent="Fields" instance=ExtResource("5")]
+position = Vector2(120, 193)
+kind = 4
+
+[node name="Shape" parent="Fields/Fast" index="0"]
+shape = SubResource("fa")
+
+[node name="Freeze" parent="Fields" instance=ExtResource("5")]
+position = Vector2(120, 165)
+kind = 0
+enabled = false
+label_offset = Vector2(56, 0)
+
+[node name="Shape" parent="Fields/Freeze" index="0"]
+shape = SubResource("fg")
+
+[node name="Slow" parent="Fields" instance=ExtResource("5")]
+position = Vector2(290, 205)
+kind = 1
+
+[node name="Shape" parent="Fields/Slow" index="0"]
+shape = SubResource("fb")
+
+[node name="Double" parent="Fields" instance=ExtResource("5")]
+position = Vector2(360, 205)
+kind = 3
+rank = 1
+
+[node name="Shape" parent="Fields/Double" index="0"]
+shape = SubResource("fo")
+
+[node name="Movers" type="Node2D" parent="."]
+position = Vector2(64, 0)
+
+[node name="Lift" parent="Movers" instance=ExtResource("6")]
+position = Vector2(120, 224)
+
+[node name="Shuttle" parent="Movers" instance=ExtResource("6")]
+position = Vector2(260, 208)
+travel = Vector2(150, 0)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Entry" type="Marker2D" parent="Spawns"]
+position = Vector2(104, 240)
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="Back" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(36, 240)
+
+[node name="Drain" parent="Gates" instance=ExtResource("gate")]
+visible = false
+position = Vector2(248, 240)
+destination = &"depths"
+title = "Depths"
+
+[node name="from_depths" type="Marker2D" parent="Spawns"]
+position = Vector2(112, 240)
+
+[node name="FallZone" parent="." instance=ExtResource("fall")]
+position = Vector2(576, 330)
+
+[node name="Player" parent="." instance=ExtResource("4")]
+position = Vector2(104, 240)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(240, 135)
+limit_left = 0
+limit_top = 0
+limit_bottom = 270
+limit_right = 1152
+position_smoothing_enabled = false
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector2(544, 0)
+
+[node name="Retry" type="Marker2D" parent="Spawns"]
+position = Vector2(582, 170)
+
+[node name="Checkpoint" parent="." instance=ExtResource("checkpoint")]
+position = Vector2(582, 170)
+
+[node name="Label" parent="Checkpoint" index="1"]
+offset_top = -114
+offset_bottom = -98
+
+[node name="Exit" parent="Gates" instance=ExtResource("gate")]
+visible = false
+position = Vector2(1100, 170)
+
+[node name="Mechanic" type="Node" parent="." node_paths=PackedStringArray("player", "fields_root", "movers_root")]
+script = ExtResource("3")
+player = NodePath("../Player")
+fields_root = NodePath("../Fields")
+movers_root = NodePath("../Movers")
+
+[node name="JumpTip" type="Label" parent="."]
+offset_left = 316.0
+offset_top = 98.0
+offset_right = 482.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+text = "Double jump to the clock"
+horizontal_alignment = 1
+
+[editable path="Fields/Fast"]
+[editable path="Fields/Freeze"]
+[editable path="Fields/Slow"]
+[editable path="Fields/Double"]
+[editable path="Checkpoint"]

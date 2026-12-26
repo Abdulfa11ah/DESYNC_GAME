@@ -80,6 +80,11 @@ func play() -> void:
 		fail("Camp dash")
 	await tap(KEY_R)
 	await wait_ticks(4)
+	await collect_regions()
+	print("PLAYTHROUGH PASS   ticks=", tick)
+	quit()
+
+func collect_regions() -> void:
 	for id in order:
 		await gate(id, id)
 		key(KEY_RIGHT, true)
@@ -137,5 +142,3 @@ func play() -> void:
 		print("INPUT ", id, " desktop FPS=", Engine.get_frames_per_second() if DisplayServer.get_name() != "headless" else "n/a", " tick=", tick, " count=", game.session.crystals.size(), " return=", game.area.player.position)
 	if "3/3" not in game.get_node("Interface/HUD").text:
 		fail("missing 3/3")
-	print("PLAYTHROUGH PASS   ticks=", tick)
-	quit()

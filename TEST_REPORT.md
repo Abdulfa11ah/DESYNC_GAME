@@ -1,4 +1,6 @@
-# Verification record — DESYNC
+# Verification record — DESYNC starter
+
+This is the historical pre-integration record. For the current build, scripts, controls and test limits see [INTEGRATION_REPORT.md](INTEGRATION_REPORT.md).
 
 2026-12-25, Linux x86-64, Godot 4.7.2.stable.official.ed1daf0bf, 480×270, Compatibility, 60 physics Hz. All playthroughs described here used automated input. Screenshots were inspected during development.
 

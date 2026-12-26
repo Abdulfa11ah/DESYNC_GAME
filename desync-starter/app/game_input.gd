@@ -1,7 +1,7 @@
 class_name GameInput
 extends Node
 
-const ACTIONS = [&"move_left", &"move_right", &"jump", &"dash", &"interact", &"ability", &"retry"]
+const ACTIONS = [&"move_left", &"move_right", &"jump", &"dash", &"interact", &"ability", &"retry", &"pulse", &"melee", &"ranged"]
 var held := {}
 var edges := {}
 

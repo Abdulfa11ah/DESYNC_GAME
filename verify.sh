@@ -17,12 +17,22 @@ run_check() {
 run_check --import
 while IFS= read -r script; do
     run_check --check-only --script "$script"
-done < <(find app dev mechanics player tests ui visuals world -name '*.gd' | sort)
+done < <(find app dev mechanics player regions tests ui visuals world -name '*.gd' | sort)
 run_check --fixed-fps 60 --script res://tests/run.gd -- --sweep
-grep -q 'RESULT checks=.* failures=0' "$log"
+run_check --fixed-fps 60 --script res://tests/clockwork/a/test_rates.gd
+run_check --fixed-fps 60 --script res://tests/clockwork/b/test_gears.gd
+run_check --fixed-fps 60 --script res://tests/core/a/test_core.gd
+run_check --fixed-fps 60 --script res://tests/core/b/test_finale.gd
+test "$(grep -c '^RESULT checks=.* failures=0' "$log")" = 5
 for rate in 30 60 120; do
     echo "Fixed frame cadence $rate"
+    run_check --fixed-fps "$rate" --script res://tests/world_route.gd
+    run_check --fixed-fps "$rate" --script res://tests/timeline_route.gd
+    run_check --fixed-fps "$rate" --script res://tests/depths_route.gd
     run_check --fixed-fps "$rate" --script res://tests/playthrough.gd
     run_check --fixed-fps "$rate" --script res://tests/playthrough.gd -- --reverse
 done
 test "$(grep -c 'PLAYTHROUGH PASS' "$log")" = 6
+test "$(grep -c '^WORLD PASS' "$log")" = 3
+test "$(grep -c '^TIMELINE PASS' "$log")" = 3
+test "$(grep -c '^DEPTHS PASS' "$log")" = 3

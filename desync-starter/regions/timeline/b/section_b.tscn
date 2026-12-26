@@ -1,0 +1,627 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/solid_group.gd" id="g"]
+[ext_resource type="Script" path="res://world/components/zone.gd" id="z"]
+[ext_resource type="Script" path="res://regions/timeline/b/guardian.gd" id="b"]
+
+[ext_resource type="PackedScene" path="res://player/player_view.tscn" id="actor"]
+[ext_resource type="SpriteFrames" path="res://visuals/crystal_frames.tres" id="gems"]
+
+[ext_resource type="Texture2D" path="res://art/cave_desert/terrain.png" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="stone"]
+atlas = ExtResource("atlas")
+region = Rect2(400, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="rail"]
+atlas = ExtResource("atlas")
+region = Rect2(448, 496, 32, 8)
+
+[sub_resource type="AtlasTexture" id="column"]
+atlas = ExtResource("atlas")
+region = Rect2(384, 16, 12, 32)
+
+[sub_resource type="RectangleShape2D" id="r0"]
+size = Vector2(16, 56)
+
+[sub_resource type="RectangleShape2D" id="r1"]
+size = Vector2(80, 32)
+
+[sub_resource type="RectangleShape2D" id="r2"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="r3"]
+size = Vector2(1024, 32)
+
+[sub_resource type="RectangleShape2D" id="r4"]
+size = Vector2(1152, 16)
+
+[sub_resource type="RectangleShape2D" id="r5"]
+size = Vector2(16, 200)
+
+[sub_resource type="RectangleShape2D" id="r6"]
+size = Vector2(96, 8)
+
+[sub_resource type="RectangleShape2D" id="r7"]
+size = Vector2(96, 184)
+
+[sub_resource type="RectangleShape2D" id="r8"]
+size = Vector2(16, 48)
+
+[sub_resource type="RectangleShape2D" id="r9"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="r10"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="r11"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="r12"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="r13"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r14"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r15"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r16"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r17"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r18"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r19"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r20"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="r21"]
+size = Vector2(32, 40)
+
+[sub_resource type="RectangleShape2D" id="r22"]
+size = Vector2(32, 40)
+
+[sub_resource type="RectangleShape2D" id="r23"]
+size = Vector2(32, 40)
+
+[sub_resource type="RectangleShape2D" id="r24"]
+size = Vector2(80, 40)
+
+[sub_resource type="RectangleShape2D" id="r25"]
+size = Vector2(32, 40)
+
+[sub_resource type="RectangleShape2D" id="r26"]
+size = Vector2(32, 40)
+
+[sub_resource type="RectangleShape2D" id="r27"]
+size = Vector2(32, 40)
+
+[node name="SectionB" type="Node2D"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("g")
+collision_layer = 1
+collision_mask = 0
+
+[node name="BackStep" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-8.0, 252.0)
+shape = SubResource("r0")
+
+[node name="BackStepView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = -16.0
+offset_top = 224.0
+offset_right = 0.0
+offset_bottom = 280.0
+texture = SubResource("column")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Outside" type="CollisionShape2D" parent="Ground"]
+position = Vector2(40.0, 264.0)
+shape = SubResource("r1")
+
+[node name="OutsideView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = 0.0
+offset_top = 248.0
+offset_right = 80.0
+offset_bottom = 280.0
+texture = SubResource("stone")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Hole" type="CollisionShape2D" parent="Ground"]
+position = Vector2(104.0, 268.0)
+shape = SubResource("r2")
+
+[node name="HoleView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = 80.0
+offset_top = 256.0
+offset_right = 128.0
+offset_bottom = 280.0
+texture = SubResource("stone")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Floor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(640.0, 264.0)
+shape = SubResource("r3")
+
+[node name="FloorView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = 128.0
+offset_top = 248.0
+offset_right = 1152.0
+offset_bottom = 280.0
+texture = SubResource("stone")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Ceiling" type="CollisionShape2D" parent="Ground"]
+position = Vector2(576.0, -8.0)
+shape = SubResource("r4")
+
+[node name="TowerWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(72.0, 100.0)
+shape = SubResource("r5")
+
+[node name="TowerWallView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = 64.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 200.0
+texture = SubResource("column")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Landing" type="CollisionShape2D" parent="Ground"]
+position = Vector2(176.0, 100.0)
+shape = SubResource("r6")
+
+[node name="LandingView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = 128.0
+offset_top = 96.0
+offset_right = 224.0
+offset_bottom = 104.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="SummitTower" type="CollisionShape2D" parent="Ground"]
+position = Vector2(640.0, 156.0)
+shape = SubResource("r7")
+
+[node name="SummitTowerView" type="TextureRect" parent="Ground"]
+modulate = Color(1, 1, 1, 1)
+offset_left = 592.0
+offset_top = 64.0
+offset_right = 688.0
+offset_bottom = 248.0
+texture = SubResource("column")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("g")
+collision_layer = 2048
+collision_mask = 0
+
+[node name="Block1" type="CollisionShape2D" parent="Door"]
+position = Vector2(72.0, 224.0)
+shape = SubResource("r8")
+
+[node name="Block1View" type="TextureRect" parent="Door"]
+modulate = Color(1, 0.6, 0.5, 1)
+offset_left = 64.0
+offset_top = 200.0
+offset_right = 80.0
+offset_bottom = 248.0
+texture = SubResource("column")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Lift" type="StaticBody2D" parent="."]
+position = Vector2(80, 248)
+script = ExtResource("g")
+collision_layer = 4096
+collision_mask = 0
+
+[node name="Block1" type="CollisionShape2D" parent="Lift"]
+position = Vector2(24.0, 4.0)
+shape = SubResource("r9")
+
+[node name="Block1View" type="TextureRect" parent="Lift"]
+modulate = Color(1, 0.9, 0.3, 1)
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 8.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Debris" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("g")
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Piece1" type="CollisionShape2D" parent="Debris"]
+position = Vector2(300.0, 92.0)
+shape = SubResource("r10")
+
+[node name="Piece1View" type="TextureRect" parent="Debris"]
+modulate = Color(0.4, 1, 0.95, 1)
+offset_left = 268.0
+offset_top = 88.0
+offset_right = 332.0
+offset_bottom = 96.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Piece2" type="CollisionShape2D" parent="Debris"]
+position = Vector2(408.0, 84.0)
+shape = SubResource("r11")
+
+[node name="Piece2View" type="TextureRect" parent="Debris"]
+modulate = Color(0.4, 1, 0.95, 1)
+offset_left = 376.0
+offset_top = 80.0
+offset_right = 440.0
+offset_bottom = 88.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Piece3" type="CollisionShape2D" parent="Debris"]
+position = Vector2(508.0, 76.0)
+shape = SubResource("r12")
+
+[node name="Piece3View" type="TextureRect" parent="Debris"]
+modulate = Color(0.4, 1, 0.95, 1)
+offset_left = 476.0
+offset_top = 72.0
+offset_right = 540.0
+offset_bottom = 80.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Shortcut" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("g")
+collision_layer = 16384
+collision_mask = 0
+
+[node name="Step1" type="CollisionShape2D" parent="Shortcut"]
+position = Vector2(456.0, 212.0)
+shape = SubResource("r13")
+
+[node name="Step1View" type="TextureRect" parent="Shortcut"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 440.0
+offset_top = 208.0
+offset_right = 472.0
+offset_bottom = 216.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Step2" type="CollisionShape2D" parent="Shortcut"]
+position = Vector2(496.0, 172.0)
+shape = SubResource("r14")
+
+[node name="Step2View" type="TextureRect" parent="Shortcut"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 480.0
+offset_top = 168.0
+offset_right = 512.0
+offset_bottom = 176.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Step3" type="CollisionShape2D" parent="Shortcut"]
+position = Vector2(536.0, 132.0)
+shape = SubResource("r15")
+
+[node name="Step3View" type="TextureRect" parent="Shortcut"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 520.0
+offset_top = 128.0
+offset_right = 552.0
+offset_bottom = 136.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Step4" type="CollisionShape2D" parent="Shortcut"]
+position = Vector2(576.0, 100.0)
+shape = SubResource("r16")
+
+[node name="Step4View" type="TextureRect" parent="Shortcut"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 560.0
+offset_top = 96.0
+offset_right = 592.0
+offset_bottom = 104.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="ExitStairs" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("g")
+collision_layer = 32768
+collision_mask = 0
+
+[node name="Step1" type="CollisionShape2D" parent="ExitStairs"]
+position = Vector2(800.0, 220.0)
+shape = SubResource("r17")
+
+[node name="Step1View" type="TextureRect" parent="ExitStairs"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 784.0
+offset_top = 216.0
+offset_right = 816.0
+offset_bottom = 224.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Step2" type="CollisionShape2D" parent="ExitStairs"]
+position = Vector2(768.0, 180.0)
+shape = SubResource("r18")
+
+[node name="Step2View" type="TextureRect" parent="ExitStairs"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 752.0
+offset_top = 176.0
+offset_right = 784.0
+offset_bottom = 184.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Step3" type="CollisionShape2D" parent="ExitStairs"]
+position = Vector2(736.0, 140.0)
+shape = SubResource("r19")
+
+[node name="Step3View" type="TextureRect" parent="ExitStairs"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 720.0
+offset_top = 136.0
+offset_right = 752.0
+offset_bottom = 144.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Step4" type="CollisionShape2D" parent="ExitStairs"]
+position = Vector2(704.0, 100.0)
+shape = SubResource("r20")
+
+[node name="Step4View" type="TextureRect" parent="ExitStairs"]
+modulate = Color(0.8, 0.7, 1, 1)
+offset_left = 688.0
+offset_top = 96.0
+offset_right = 720.0
+offset_bottom = 104.0
+texture = SubResource("rail")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="DoorSwitch" type="Area2D" parent="."]
+position = Vector2(40, 248)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="DoorSwitch"]
+position = Vector2(0, -20.0)
+shape = SubResource("r21")
+
+[node name="Label" type="Label" parent="DoorSwitch"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = -52
+offset_right = 60
+offset_bottom = -38
+text = "E  Door"
+
+[node name="CallLow" type="Area2D" parent="."]
+position = Vector2(160, 248)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="CallLow"]
+position = Vector2(0, -20.0)
+shape = SubResource("r22")
+
+[node name="Label" type="Label" parent="CallLow"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = -52
+offset_right = 60
+offset_bottom = -38
+text = "E  Call"
+
+[node name="CallHigh" type="Area2D" parent="."]
+position = Vector2(176, 96)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="CallHigh"]
+position = Vector2(0, -20.0)
+shape = SubResource("r23")
+
+[node name="Label" type="Label" parent="CallHigh"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = -52
+offset_right = 60
+offset_bottom = -38
+text = "E  Call"
+
+[node name="Summit" type="Area2D" parent="."]
+position = Vector2(640, 64)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Summit"]
+position = Vector2(0, -20.0)
+shape = SubResource("r24")
+
+[node name="Label" type="Label" parent="Summit"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = 8
+offset_right = 60
+offset_bottom = 22
+text = "Summit"
+
+[node name="Feed1" type="Area2D" parent="."]
+position = Vector2(860, 248)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Feed1"]
+position = Vector2(0, -20.0)
+shape = SubResource("r25")
+
+[node name="Label" type="Label" parent="Feed1"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = -52
+offset_right = 60
+offset_bottom = -38
+text = "Feed 1"
+
+[node name="Feed2" type="Area2D" parent="."]
+position = Vector2(940, 248)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Feed2"]
+position = Vector2(0, -20.0)
+shape = SubResource("r26")
+
+[node name="Label" type="Label" parent="Feed2"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = -52
+offset_right = 60
+offset_bottom = -38
+text = "Feed 2"
+
+[node name="Feed3" type="Area2D" parent="."]
+position = Vector2(1020, 248)
+script = ExtResource("z")
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Feed3"]
+position = Vector2(0, -20.0)
+shape = SubResource("r27")
+
+[node name="Label" type="Label" parent="Feed3"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+offset_left = -20
+offset_top = -52
+offset_right = 60
+offset_bottom = -38
+text = "Feed 3"
+
+[node name="Guardian" type="Node2D" parent="."]
+script = ExtResource("b")
+
+[node name="Warning1" type="ColorRect" parent="Guardian"]
+visible = false
+mouse_filter = 2
+
+[node name="Warning2" type="ColorRect" parent="Guardian"]
+visible = false
+mouse_filter = 2
+
+[node name="Warning3" type="ColorRect" parent="Guardian"]
+visible = false
+mouse_filter = 2
+
+[node name="View" parent="Guardian" instance=ExtResource("actor")]
+
+[node name="Prompt" type="Label" parent="Guardian"]
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_font_sizes/font_size = 10
+text = "Guardian"
+horizontal_alignment = 1
+mouse_filter = 2
+custom_minimum_size = Vector2(108, 14)
+
+[node name="Reward" type="AnimatedSprite2D" parent="Guardian"]
+visible = false
+sprite_frames = ExtResource("gems")
+animation = &"mirror"
+autoplay = "mirror"

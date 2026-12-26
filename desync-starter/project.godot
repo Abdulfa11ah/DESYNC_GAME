@@ -39,6 +39,13 @@ textures/canvas_textures/default_texture_filter=0
 2d_physics/layer_9="Echo"
 2d_physics/layer_10="Collectible"
 2d_physics/layer_11="FallZone"
+2d_physics/layer_12="TimelineDoor"
+2d_physics/layer_13="TimelineLift"
+2d_physics/layer_14="TimelineDebris"
+2d_physics/layer_15="TimelineShortcut"
+2d_physics/layer_16="TimelineExit"
+
+2d_physics/layer_17="ChoirBell"
 
 [input]
 move_left={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":65),Object(InputEventKey,"keycode":4194319)]}
@@ -48,5 +55,8 @@ dash={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":4194325)]}
 interact={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":69)]}
 ability={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":81)]}
 retry={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":82)]}
+pulse={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":70)]}
+melee={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":74)]}
+ranged={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":75)]}
 pause={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":4194305)]}
 debug_toggle={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":4194334)]}

@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://regions/clockwork/b/giant_clock.gd" id="3"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/b/gear.tscn" id="5"]
+[ext_resource type="Script" path="res://world/solid_group.gd" id="6"]
+[ext_resource type="Script" path="res://world/components/zone.gd" id="7"]
+
+[ext_resource type="Texture2D" path="res://art/cave_desert/terrain.png" id="terrain"]
+
+[sub_resource type="AtlasTexture" id="ledge"]
+atlas = ExtResource("terrain")
+region = Rect2(400, 0, 32, 8)
+
+[sub_resource type="RectangleShape2D" id="start"]
+size = Vector2(50, 8)
+
+[sub_resource type="RectangleShape2D" id="hub"]
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="end"]
+size = Vector2(152, 8)
+
+[sub_resource type="RectangleShape2D" id="lever"]
+size = Vector2(20, 32)
+
+[node name="Clock" type="Node2D" node_paths=PackedStringArray("gears_root", "hubs", "reset_lever", "master_lever")]
+script = ExtResource("3")
+gears_root = NodePath("Gears")
+hubs = NodePath("Hubs")
+reset_lever = NodePath("ResetLever")
+master_lever = NodePath("MasterLever")
+
+[node name="Hubs" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("6")
+
+[node name="Start" type="CollisionShape2D" parent="Hubs"]
+position = Vector2(25, 174)
+shape = SubResource("start")
+
+[node name="StartView" type="Sprite2D" parent="Hubs"]
+position = Vector2(25, 174)
+texture = ExtResource("terrain")
+region_enabled = true
+region_rect = Rect2(384, 0, 50, 8)
+
+[node name="Hub0" type="CollisionShape2D" parent="Hubs"]
+position = Vector2(130, 174)
+shape = SubResource("hub")
+
+[node name="Hub0View" type="Sprite2D" parent="Hubs"]
+position = Vector2(130, 174)
+texture = ExtResource("terrain")
+region_enabled = true
+region_rect = Rect2(384, 0, 24, 8)
+
+[node name="Hub1" type="CollisionShape2D" parent="Hubs"]
+position = Vector2(260, 174)
+shape = SubResource("hub")
+
+[node name="Hub1View" type="Sprite2D" parent="Hubs"]
+position = Vector2(260, 174)
+texture = ExtResource("terrain")
+region_enabled = true
+region_rect = Rect2(384, 0, 24, 8)
+
+[node name="Hub2" type="CollisionShape2D" parent="Hubs"]
+position = Vector2(390, 174)
+shape = SubResource("hub")
+
+[node name="Hub2View" type="Sprite2D" parent="Hubs"]
+position = Vector2(390, 174)
+texture = ExtResource("terrain")
+region_enabled = true
+region_rect = Rect2(384, 0, 24, 8)
+
+[node name="End" type="CollisionShape2D" parent="Hubs"]
+position = Vector2(532, 174)
+shape = SubResource("end")
+
+[node name="EndView" type="TextureRect" parent="Hubs"]
+offset_left = 456.0
+offset_top = 170.0
+offset_right = 608.0
+offset_bottom = 178.0
+mouse_filter = 2
+texture = SubResource("ledge")
+stretch_mode = 1
+
+[node name="Gears" type="Node2D" parent="."]
+
+[node name="Fast" parent="Gears" instance=ExtResource("5")]
+position = Vector2(130, 170)
+kind = 3
+start_degrees = 20.0
+
+[node name="Slow" parent="Gears" instance=ExtResource("5")]
+position = Vector2(260, 170)
+kind = 1
+start_degrees = 50.0
+
+[node name="Held" parent="Gears" instance=ExtResource("5")]
+position = Vector2(390, 170)
+kind = 2
+start_degrees = 45.0
+
+[node name="ResetLever" type="Area2D" parent="."]
+position = Vector2(12, 154)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("7")
+
+[node name="Shape" type="CollisionShape2D" parent="ResetLever"]
+shape = SubResource("lever")
+
+[node name="Label" type="Label" parent="ResetLever"]
+offset_left = -10.0
+offset_top = -24.0
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+text = "E  Reset"
+
+[node name="MasterLever" type="Area2D" parent="."]
+position = Vector2(468, 154)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("7")
+
+[node name="Shape" type="CollisionShape2D" parent="MasterLever"]
+shape = SubResource("lever")
+
+[node name="Label" type="Label" parent="MasterLever"]
+offset_left = -34.0
+offset_top = -24.0
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+text = "E  Repair"

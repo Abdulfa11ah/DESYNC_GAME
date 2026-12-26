@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://regions/timeline/a/timeline_a_fixture.tscn" id="a"]
+[ext_resource type="PackedScene" path="res://regions/timeline/b/section_b.tscn" id="s"]
+[ext_resource type="Script" path="res://regions/timeline/b/timeline_b_controller.gd" id="c"]
+
+[ext_resource type="PackedScene" path="res://world/components/gate.tscn" id="gate"]
+
+[node name="Timeline" instance=ExtResource("a")]
+width = 2592
+
+[node name="Right" parent="Terrain"]
+position = Vector2(2600, 160)
+
+[node name="FallZone" parent="."]
+position = Vector2(1296, 330)
+
+[node name="Exit" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(2548, 248)
+visible = false
+
+[node name="TowerStart" type="Marker2D" parent="Spawns"]
+position = Vector2(1464, 248)
+
+[node name="Summit" type="Marker2D" parent="Spawns"]
+position = Vector2(2080, 64)
+
+[node name="SectionB" parent="." instance=ExtResource("s")]
+position = Vector2(1440, 0)
+
+[node name="Mechanic" parent="."]
+script = ExtResource("c")

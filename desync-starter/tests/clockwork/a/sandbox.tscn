@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/clockwork/a/sandbox.gd" id="1"]
+[ext_resource type="Script" path="res://app/game_input.gd" id="2"]
+[ext_resource type="Script" path="res://regions/clockwork/a/clockwork_mechanic.gd" id="3"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/a/clock_field.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/a/clocked_mover.tscn" id="6"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(480, 30)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(16, 270)
+
+[sub_resource type="RectangleShape2D" id="fa"]
+size = Vector2(80, 86)
+
+[sub_resource type="RectangleShape2D" id="fg"]
+size = Vector2(80, 30)
+
+[sub_resource type="RectangleShape2D" id="fb"]
+size = Vector2(90, 40)
+
+[sub_resource type="RectangleShape2D" id="fo"]
+size = Vector2(90, 40)
+
+[node name="Sandbox" type="Node2D"]
+script = ExtResource("1")
+
+[node name="GameInput" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(240, 255)
+shape = SubResource("floor")
+
+[node name="Left" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(-8, 135)
+shape = SubResource("wall")
+
+[node name="Right" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(488, 135)
+shape = SubResource("wall")
+
+[node name="FloorView" type="ColorRect" parent="Terrain"]
+offset_top = 240.0
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.3, 0.3, 0.35, 1)
+mouse_filter = 2
+
+[node name="Fields" type="Node2D" parent="."]
+
+[node name="Fast" parent="Fields" instance=ExtResource("5")]
+position = Vector2(120, 193)
+kind = 4
+
+[node name="Shape" parent="Fields/Fast" index="0"]
+shape = SubResource("fa")
+
+[node name="Freeze" parent="Fields" instance=ExtResource("5")]
+position = Vector2(120, 165)
+kind = 0
+enabled = false
+
+[node name="Shape" parent="Fields/Freeze" index="0"]
+shape = SubResource("fg")
+
+[node name="Slow" parent="Fields" instance=ExtResource("5")]
+position = Vector2(290, 205)
+kind = 1
+
+[node name="Shape" parent="Fields/Slow" index="0"]
+shape = SubResource("fb")
+
+[node name="Double" parent="Fields" instance=ExtResource("5")]
+position = Vector2(360, 205)
+kind = 3
+rank = 1
+
+[node name="Shape" parent="Fields/Double" index="0"]
+shape = SubResource("fo")
+
+[node name="Movers" type="Node2D" parent="."]
+
+[node name="Lift" parent="Movers" instance=ExtResource("6")]
+position = Vector2(120, 224)
+
+[node name="Shuttle" parent="Movers" instance=ExtResource("6")]
+position = Vector2(260, 208)
+travel = Vector2(150, 0)
+
+[node name="Player" parent="." instance=ExtResource("4")]
+position = Vector2(40, 240)
+
+[node name="Mechanic" type="Node" parent="." node_paths=PackedStringArray("player", "fields_root", "movers_root")]
+script = ExtResource("3")
+player = NodePath("../Player")
+fields_root = NodePath("../Fields")
+movers_root = NodePath("../Movers")
+
+[node name="Info" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 6.0
+theme_override_font_sizes/font_size = 10
+
+[editable path="Fields/Fast"]
+[editable path="Fields/Freeze"]
+[editable path="Fields/Slow"]
+[editable path="Fields/Double"]

@@ -68,3 +68,29 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - All 327 final checks, 20 scene loads and six scripted engine playthroughs passed. Final extracted ZIP contents matched build/web/ exactly. Chromium 156 and Firefox ESR 153 each completed the keyboard route to 3/3 and confirmed restart to 0/3 over HTTP. Both passed pause on focus loss and resizing without recorded console errors. See TEST_REPORT.md for methods and limits.
 - Release SHA-256 is e6ad3188b25be7667a63487c9ce20dd85151dbaccd34c77abcff59e5b576bfd7.
 - All ten engineering phases are complete. Nothing has been pushed or published. The human team still owns feel and first-play pacing review, second-device and itch.io tests, theme and registration checks, final credit links, disclosure and submission. The original five downloads are present, with different artist names in the two terrain readmes and pages noted in ASSET_CREDITS.md.
+
+## 2026-12-26 · Local ZIP integration
+
+- Connected Clockwork A and B and the combined Core A and B to the existing Camp and player. Preserved the three original crystal regions. Repair and Core puzzle facts persist within the run. Added a guarded rescue handoff and manual Camp seal.
+- Fixed nested scene overrides lost in exported data. Release now checks the packaged route before publishing the local ZIP. The [integrated Web build](build/DESYNC-integrated-web.zip) is separate from the starter.
+- Ran 589 checks with zero failures, nine keyboard playthroughs, clean import tests, graphical desktop and local Chromium and Firefox checks. A full route passed against the exported PCK. Browser coverage was partial.
+- Remaining work includes the absent regions, encounters and evacuation, human pacing and input checks, a full browser run and live embed review. See [INTEGRATION_REPORT.md](INTEGRATION_REPORT.md) for scope, limitations, backup paths and test details.
+
+## 2026-12-26 · Core test access
+
+- Rechecked the two Core ZIPs against their integrated A and B scenes. Both are present. No new delivery was needed.
+- Added F3 then 6 and the `--core-preview` user argument in the debug overlay. The separate preview session receives three test crystals. Repeat the shortcut to reload the original checkpoint and restore its progress and movement settings. The normal Core gate remains locked until 3/3.
+- Re-ran `./verify.sh`. All 598 checks and nine routes passed. A desktop launch showed the Core entry ledge and the 3/3 test HUD. The preview process later ended with status 143 and no logged engine error. The running older window predates this shortcut. Release sources and ZIP are unchanged.
+
+## 2026-12-26 · Fractured Timeline
+
+- Integrated both Timeline ZIPs through the Camp gate between Clockwork and Core. Added three eras, the seed and crane puzzles, tower, lift, summit shortcut and Guardian. The separate Timeline crystal persists on disarm. The original three keys still unlock the Core.
+- F3 then T enters Timeline. F3 then G opens the isolated Guardian preview. Repeat F3 then G to restore the prior checkpoint. Release exports exclude these shortcuts.
+- Passed 772 checks, 34 scene loads and 12 playthroughs including the 3,645-tick Timeline route at 30, 60 and 120 FPS. Clean import and both exported PCK routes passed. Verified the opening Timeline puzzle and Camp return in Chromium and Firefox. See [the report](INTEGRATION_REPORT.md) for backup, original ZIPs, release, assumptions and remaining validation.
+- Pending work at the time included the separate Depths handoff, full in-browser encounter and human difficulty review.
+
+## 2026-12-26 · Echoing Depths
+
+- Integrated both sections of `incoming/depths_section.zip` and preserved the original and [pre-change backup](backups/before-depths-20261226T180649Z.zip). All four delivered maps are accessible from Camp. E at the left campfire enters Depths. F3 then B enters directly in debug, F3 then C toggles the isolated Silent Choir preview.
+- Completed pulse and fragile platforms, delayed pursuer, lure, false lamps, bell entry, three boss targets, two-way drain and Camp exits. Sound is a separate bonus. The existing movement, one-hit checkpoint retry and original three Core keys are unchanged. Only the Choir accepts J/K. Used layer 17 to avoid the bridge. Widened the sweep warning to 1.9 seconds for the shared movement speed.
+- 870 checks, 36 scenes, 15 keyboard route runs, fresh import, graphical Depths route and three exported PCK routes passed. Tested opening controls, pulse and Camp return in Chromium and Firefox. [Report](INTEGRATION_REPORT.md) lists evidence and remaining work. No new game media. Pending human review of bells, clue, fight timing and visuals, full browser combat, live embed and submission.

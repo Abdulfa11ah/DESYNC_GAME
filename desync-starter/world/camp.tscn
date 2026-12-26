@@ -1,5 +1,5 @@
 [gd_scene format=3]
-[ext_resource type="Script" path="res://world/area.gd" id="1"]
+[ext_resource type="Script" path="res://world/camp.gd" id="1"]
 [ext_resource type="Texture2D" path="res://art/flower_woods/background.png" id="2"]
 [ext_resource type="Script" path="res://world/solid_group.gd" id="3"]
 [ext_resource type="TileSet" path="res://visuals/flower_woods_tileset.tres" id="4"]
@@ -215,10 +215,10 @@ horizontal_alignment = 1
 text = "E   Interact      Q   Ability      R   Retry      Esc   Pause"
 
 [node name="Practice" type="Label" parent="."]
-offset_left = 590.0
-offset_top = 132
-offset_right = 730.0
-offset_bottom = 148
+offset_left = 760.0
+offset_top = 89
+offset_right = 900.0
+offset_bottom = 105
 theme_override_font_sizes/font_size = 10
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0,0,0,1)
@@ -246,3 +246,41 @@ theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0,0,0,1)
 horizontal_alignment = 1
 text = "Push into wall + jump"
+
+[node name="clockwork" parent="Gates" instance=ExtResource("8")]
+position = Vector2(544, 192)
+destination = &"clockwork"
+title = "Clockwork Ruins"
+
+[node name="clockwork" type="Marker2D" parent="Spawns"]
+position = Vector2(500, 192)
+
+[node name="core" parent="Gates" instance=ExtResource("8")]
+position = Vector2(688, 192)
+destination = &"core"
+title = "The Core"
+
+[node name="from_core" type="Marker2D" parent="Spawns"]
+position = Vector2(644, 192)
+
+[node name="timeline" parent="Gates" instance=ExtResource("8")]
+position = Vector2(616, 192)
+destination = &"timeline"
+title = "Fractured Timeline"
+
+[node name="Label" parent="Gates/timeline" index="1"]
+offset_top = -86.0
+offset_bottom = -70.0
+
+[node name="timeline" type="Marker2D" parent="Spawns"]
+position = Vector2(580, 192)
+
+[node name="depths" parent="Gates" instance=ExtResource("8")]
+position = Vector2(48, 192)
+destination = &"depths"
+title = "Echoing Depths"
+
+[node name="depths" type="Marker2D" parent="Spawns"]
+position = Vector2(84, 192)
+
+[editable path="Gates/timeline"]
