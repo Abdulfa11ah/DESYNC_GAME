@@ -116,3 +116,12 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Next are the release cadence matrix, packed resources and browser checks.
 - Browser review found the default game font lacks the hamburger character, and the gate tiles obscured the label. Switched to a supported three-dot menu icon, moved the label above the door, added four gem indicators and stopped walking at the gate. The first Chromium iframe run entered all four pits and returned by menu with zero console or network failures. A graphical Godot run reached victory and restart. Replaced tiny alignment dots with Wait and LOCK cues. Camp now uses the existing sky and cloud layers and has a practice wall left of the fire.
 - Added regression checks for the icon, door label, pickups, clock prompts, replay edge cases, focus, revisits and memory after 20 round trips. The extended keyboard route tests the gate at every crystal count.
+
+## Phase 10 · Web candidate and handoff · 2026-12-27
+
+- Completed the checks for all five playable roots, the three licensed views, the corrupted replay, retired paths, asset inventory, release exclusions and engine notices. The verification script now validates each suite's completion independently. The export script tests the actual packed game before promoting a fresh ZIP.
+- Rebuilt after Firefox exposed excess letterboxing in a 400 × 225 iframe on a high-density display. The sizing check now consults visible browser dimensions when the window changes. Rechecked Firefox and Chromium with the new ZIP.
+- Final verification passed 1,106 assertions, 31 scene loads and six complete keyboard runs in both orders at 30, 60 and 120 fixed render FPS. Both packed routes passed at 60. The repeated-travel check had 95 nodes and no reported static memory growth between trips 8 and 20.
+- Both browsers exercised each pit and the locked gate. Chromium completed the Dunes encounter, left the reward waiting, returned for the pickup and reached Camp at 1/4. See TEST_REPORT.md for conditions, caveats and artifact hash.
+- Refreshed the setup, project snapshot, ownership, integration, test, license and technical assistance records. Current deliverable is build/DESYNC-integrated-web.zip. No remote push.
+- Remaining human work includes the actual itch.io embed and second-device run, a full browser 4/4 playthrough, creative and difficulty review, disclosure, credits and publication. Progress lasts only for the current session. The game is silent. Fresh source checkouts need the three creator downloads for final boss visuals.

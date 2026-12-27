@@ -32,3 +32,9 @@ Codex inspected the two supplied Timeline handoffs, integrated their scenes, puz
 ## 2026-12-26 · Echoing Depths integration
 
 Both supplied handoffs credit Claude for programming and say they had not been played. Codex inspected, adapted and debugged the region, mapped its host interfaces to the existing game, connected travel and progression, added collision and input handling, mapped approved assets and functional warning UI, and wrote tests and technical documentation. Checked local Godot, exported game data and browser behavior. The test host and code-drawn placeholders remain in the original ZIP only. No game artwork, audio, creative story copy or submission material was generated. Human review remains pending.
+
+## 2026-12-26 to 2026-12-27 · Four-world revision
+
+The human team selected the four destinations, automatic pits, removal of the Core, boss pack links, corrupted player encounter and physical post-boss pickups. Codex assisted with technical planning, code inspection and programming for the host, movement interactions, encounters, v2 Clockwork handoff, retries, progress, functional HUD and guide, camera, transitions and input handling. It checked creator downloads and source files, scripted the local atlas setup, referenced existing approved art, debugged collisions, missing glyphs and high-density Web sizing, wrote test drivers, exercised desktop and local browser builds, and updated technical records.
+
+No AI-generated game artwork, icons, audio, music, voice recordings or submission materials were created. The menu uses a text glyph supported by the engine font. Visible platform, character and gem images use existing external packs. Diagnostic collision drawings belong to development only. Pack mappings and terms are in ASSET_CREDITS.md. The human team remains responsible for final creative approval, checking contributor disclosures, credits, submission wording and publication.

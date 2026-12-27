@@ -18,21 +18,23 @@ run_check --import
 while IFS= read -r script; do
     run_check --check-only --script "$script"
 done < <(find app dev mechanics player regions tests ui visuals world -name '*.gd' | sort)
-run_check --fixed-fps 60 --script res://tests/run.gd -- --sweep
-run_check --fixed-fps 60 --script res://tests/clockwork/a/test_rates.gd
-run_check --fixed-fps 60 --script res://tests/clockwork/b/test_gears.gd
-run_check --fixed-fps 60 --script res://tests/core/a/test_core.gd
-run_check --fixed-fps 60 --script res://tests/core/b/test_finale.gd
-test "$(grep -c '^RESULT checks=.* failures=0' "$log")" = 5
-for rate in 30 60 120; do
-    echo "Fixed frame cadence $rate"
-    run_check --fixed-fps "$rate" --script res://tests/world_route.gd
-    run_check --fixed-fps "$rate" --script res://tests/timeline_route.gd
-    run_check --fixed-fps "$rate" --script res://tests/depths_route.gd
-    run_check --fixed-fps "$rate" --script res://tests/playthrough.gd
-    run_check --fixed-fps "$rate" --script res://tests/playthrough.gd -- --reverse
+# Check the result of each suite rather than an aggregate count.
+expect_result() {
+    local marker="$1"
+    shift
+    local start
+    start=$(wc -l < "$log")
+    run_check "$@"
+    if ! tail -n "+$((start+1))" "$log" | grep -E "$marker" >/dev/null; then
+        echo "Missing result $marker from $*" >&2
+        exit 1
+    fi
+}
+for suite in run clockwork/a/test_rates clockwork/a/test_hammer clockwork/a/test_volley clockwork/b/test_gears clockwork/test_golem; do
+    expect_result '^RESULT checks=[1-9][0-9]* failures=0' --fixed-fps 60 --script "res://tests/$suite.gd"
 done
-test "$(grep -c 'PLAYTHROUGH PASS' "$log")" = 6
-test "$(grep -c '^WORLD PASS' "$log")" = 3
-test "$(grep -c '^TIMELINE PASS' "$log")" = 3
-test "$(grep -c '^DEPTHS PASS' "$log")" = 3
+for rate in 30 60 120; do
+    echo "Fixed frame cadence $rate" | tee -a "$log"
+    expect_result '^PLAYTHROUGH PASS' --fixed-fps "$rate" --script res://tests/playthrough.gd
+    expect_result '^PLAYTHROUGH PASS' --fixed-fps "$rate" --script res://tests/playthrough.gd -- --reverse
+done

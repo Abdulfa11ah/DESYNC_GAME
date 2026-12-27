@@ -15,6 +15,7 @@ var area: PlayArea
 var pending := false
 var debug_panel
 var web_focus_callback: JavaScriptObject
+var _last_window_size := Vector2i.ZERO
 @onready var controls: GameInput = $GameInput
 @onready var menu := $Interface/Pause
 @onready var fade: ColorRect = $Interface/Fade
@@ -176,6 +177,13 @@ func _fit_window() -> void:
 	var window := get_window()
 	var logical := window.content_scale_size
 	var available := DisplayServer.window_get_size()
+	if available == _last_window_size:
+		return
+	_last_window_size = available
+	# The canvas may have twice as many device pixels as the visible iframe.
+	if OS.has_feature("web"):
+		var frame := JavaScriptBridge.get_interface("window")
+		available = Vector2i(int(frame.innerWidth), int(frame.innerHeight))
 	var too_small := available.x < logical.x or available.y < logical.y
 	var mode := Window.CONTENT_SCALE_STRETCH_FRACTIONAL if too_small else Window.CONTENT_SCALE_STRETCH_INTEGER
 	if window.content_scale_stretch != mode:
