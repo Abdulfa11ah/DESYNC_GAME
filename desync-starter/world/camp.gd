@@ -14,6 +14,12 @@ func enter(state: RunState, tuning: MovementConfig) -> void:
 			hint = "Crystal waiting"
 			pit.label.modulate = Color("ffdb83")
 		pit.label.text = RunState.TITLES[key] + "\n" + hint
+		var gem: AnimatedSprite2D = $GateCrystals.get_node(NodePath(key))
+		if session.has_crystal(key):
+			gem.play(key)
+		else:
+			gem.modulate.a = 0.32
+	$Gates/Final/Label.position.y = -91
 	$Gates/Final/Label.text = "E   Open gate" if session.can_finish() else "Gate locked  %d/4" % session.crystals.size()
 
 func crossed_pit(previous: Rect2, current: Rect2) -> bool:

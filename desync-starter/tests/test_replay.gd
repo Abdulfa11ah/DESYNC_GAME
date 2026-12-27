@@ -57,3 +57,40 @@ func test(t) -> void:
 		level.step({"axis":1,"ability":i==0},1.0/60)
 	t.check(m.latched and not level.crystal.visible and not m.echo.visible, "six-second replay and open door traversal")
 	level.free()
+	_test_hostile(t)
+
+func _test_hostile(t) -> void:
+	var level = preload("res://world/echoing_dunes.tscn").instantiate()
+	t.root.add_child(level)
+	level.enter(RunState.new(), preload("res://player/movement_default.tres"))
+	var m = level.mechanic
+	var boss = m.boss
+	var p = level.player
+	boss.record_ticks = 30
+	boss.warning_ticks = 3
+	boss.opening_ticks = 5
+	p.position = m.a.position
+	boss.begin()
+	for i in 30:
+		boss.tick(true, p.bounds())
+	p.position = m.b.position
+	t.check(boss.visible and m._read(m.a) == 0, "hostile copy cannot hold a plate")
+	for i in 33:
+		boss.tick(false, p.bounds())
+	t.check(boss.phase == boss.Phase.OPENING and boss.remaining == 3, "standing path is replayed")
+	for i in 5: boss.tick(false, p.bounds())
+	t.check(boss.phase == boss.Phase.RECORD and boss.samples.count == 0, "miss starts a fresh recording")
+	var deaths := []
+	level.retry_requested.connect(func(): deaths.append(true))
+	for i in 33: boss.tick(false, p.bounds())
+	boss.tick(false, p.bounds())
+	t.check(deaths.size() == 1, "stationary overlap triggers retry")
+	boss.begin()
+	for i in 29: boss.tick(false, p.bounds())
+	p.position.y -= 75
+	boss.tick(false, p.bounds())
+	p.position.x += 80
+	for i in 33: boss.tick(false, p.bounds())
+	t.check(boss.phase == boss.Phase.OPENING and boss.position.y == level.get_node("Spawns/Arena").position.y, "airborne ending returns to reachable floor")
+	t.check(ShapeBounds.swept_overlap(Rect2(0, 0, 10, 20), Vector2(33, 0), Rect2(36, 0, 10, 20), Vector2(-33, 0)), "crossed paths cannot tunnel")
+	level.free()

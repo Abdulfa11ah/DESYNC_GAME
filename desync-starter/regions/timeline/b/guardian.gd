@@ -281,7 +281,7 @@ func show_state(body: Rect2) -> void:
 	actor.position = Vector2(at, FLOOR)
 	actor.visible = not peaceful or death_left > 0
 	if actor.visible:
-		actor.modulate = Color.WHITE
+		actor.modulate = Color(1.24, 1.24, 1.34)
 		actor.show_pose(_pose(), -1 if body.get_center().x < at else 1)
 	prompt.position = Vector2(clampf(at - 54, LEFT, RIGHT - 108), FLOOR - factor * HEIGHT - 20)
 	prompt.text = FORM_LABEL[era]

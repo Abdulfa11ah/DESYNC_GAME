@@ -163,6 +163,7 @@ func fight() -> void:
 	require(game.area.player.position.distance_to(Vector2(2428, 208)) < 1, "wave death")
 	await walk_to(2580)
 	boss = game.area.section.boss
+	print("DEPTHS choir seed ", boss._rng.seed)
 	await avoid_strike()
 	await break_bell()
 	await avoid_strike()

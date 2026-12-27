@@ -108,3 +108,11 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Clockwork v2 has the lift, hammer, three lock lanes, gears and Golem. Depths keeps the four-bell puzzle and three combat targets. Timeline uses the Future mark, Past feed and three Present J strikes. Boss frames come from verified creator downloads. Boss media stays local and is prepared from original sheets by prepare-bosses.py.
 - Current checks passed 901 assertions across 31 scenes and the movement, state and regional tests. All four separate 60 Hz keyboard routes defeated the boss, left the crystal, returned and picked it up. Clockwork timing in the route was corrected to start running during the hammer rise. The route selector avoids the old debug launch arguments.
 - Remaining work includes the guide menu and victory experience, complete runs in both directions, release tooling, browser checks and documentation.
+
+## Phase 9 · pause, help and victory
+
+- The map, controls, per-world help, return, confirmation and victory panel are integrated. Grounded E at the unlocked gate ends the run in Camp. Restart starts with zero crystals.
+- The initial controls list measured 202 px in a 185 px space. Tightened table spacing and checked every panel across all five locations. Shared suite now passes 999 assertions. The dedicated Golem test passes six checks. Forward and reverse complete keyboard runs both passed at 60 Hz.
+- Next are the release cadence matrix, packed resources and browser checks.
+- Browser review found the default game font lacks the hamburger character, and the gate tiles obscured the label. Switched to a supported three-dot menu icon, moved the label above the door, added four gem indicators and stopped walking at the gate. The first Chromium iframe run entered all four pits and returned by menu with zero console or network failures. A graphical Godot run reached victory and restart. Replaced tiny alignment dots with Wait and LOCK cues. Camp now uses the existing sky and cloud layers and has a practice wall left of the fire.
+- Added regression checks for the icon, door label, pickups, clock prompts, replay edge cases, focus, revisits and memory after 20 round trips. The extended keyboard route tests the gate at every crystal count.

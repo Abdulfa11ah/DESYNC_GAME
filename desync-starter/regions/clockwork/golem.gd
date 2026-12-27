@@ -37,6 +37,7 @@ func _ready() -> void:
 	restore(false)
 
 func restore(won: bool) -> void:
+	actor.visible = not won
 	remaining = 0 if won else hits
 	_set_phase(Phase.DEFEATED if won else Phase.WAITING)
 

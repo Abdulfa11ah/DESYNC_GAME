@@ -46,6 +46,8 @@ func run() -> void:
 	await preload("res://tests/test_progress.gd").new().test(self)
 	await preload("res://tests/test_timeline.gd").new().test(self)
 	await preload("res://tests/test_depths.gd").new().test(self)
+	await preload("res://tests/test_camp.gd").new().test(self)
+	await preload("res://tests/test_menu.gd").new().test(self)
 	await preload("res://tests/test_movement.gd").new().test(self)
 	print("RESULT checks=", checks, " failures=", failures)
 	quit(int(failures > 0))

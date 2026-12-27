@@ -3,6 +3,7 @@ extends RefCounted
 var game
 var tree: SceneTree
 var tick := 0
+var recent: Array[String] = []
 var paused: bool:
 	get: return tree.paused
 
@@ -13,6 +14,8 @@ func _init(instance: Node) -> void:
 func fail(message: String) -> void:
 	printerr("FAIL %s / %s @%d pos=%s v=%s flags=%s %s" % [game.session.region, game.session.checkpoint,
 		tick, game.area.player.position, game.area.player.velocity, game.session.flags, message])
+	printerr("pending=", game.pending, " recent keys=", recent)
+	if game.session.region == &"depths": printerr("Choir seed=", game.area.section.boss._rng.seed)
 	tree.quit(1)
 
 func wait_travel() -> void:
@@ -28,6 +31,8 @@ func wait_ticks(count: int) -> void:
 		tick += 1
 
 func key(code: Key, down: bool) -> void:
+	recent.append("%d %s %s" % [tick, OS.get_keycode_string(code), "down" if down else "up"])
+	if recent.size() > 12: recent.pop_front()
 	var event := InputEventKey.new()
 	event.keycode = code
 	event.pressed = down

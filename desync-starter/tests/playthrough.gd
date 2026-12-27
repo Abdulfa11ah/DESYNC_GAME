@@ -24,7 +24,14 @@ func play() -> void:
 			order = [id]
 			single = true
 			break
+	game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await route.wait_ticks(4)
+	game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	if not paused: route.fail("auto-resumed after focus returned")
+	await route.tap(KEY_ESCAPE)
 	await route.camp_walk(game.area.get_node("Gates/Final").position.x)
+	if not game.area.get_node("Gates/Final").contains(game.area.player.bounds()):
+		route.fail("out of reach of locked gate")
 	await route.tap(KEY_E)
 	if game.session.game_complete: route.fail("early final gate")
 	for id in order:
@@ -37,6 +44,14 @@ func play() -> void:
 		if game.session.crystals.size() != initial + 1 or game.session.checkpoint != id:
 			route.fail("incorrect pickup count or return point")
 		print("COLLECTED ",id," ", current.tick)
+		if not single and game.session.crystals.size() < 4:
+			await route.camp_walk(game.area.get_node("Gates/Final").position.x)
+			await route.tap(KEY_E)
+			if game.session.game_complete or paused: route.fail("premature victory")
+			await route.gate(id, id)
+			if game.area.crystal.visible or not game.area.get_node("Gates/Exit").visible:
+				route.fail("revisit after pickup")
+			await route.back()
 	if not single:
 		await route.camp_walk(game.area.get_node("Gates/Final").position.x)
 		await route.tap(KEY_E)

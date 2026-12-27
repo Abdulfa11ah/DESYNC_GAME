@@ -10,7 +10,8 @@ var lit := false:
 			if Engine.is_editor_hint():
 				queue_redraw()
 			elif has_node("Align/Prompt"):
-				$Align/Prompt.text = "LOCK" if lit else "·"
+				$Align/Prompt.text = "LOCK" if lit else "Wait"
+				$Align/Prompt.modulate = Color("92f5d4") if lit else Color.WHITE
 
 
 func valid() -> bool:

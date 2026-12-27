@@ -103,6 +103,7 @@ func test(t) -> void:
 	await t.physics_frame
 	t.check(app.area == level and not app.pending, "late images harmless")
 	boss._enter(boss.Step.RECOVERY, 2.5)
+	boss._rng.seed = 4589
 	boss._shuffle_origins()
 	boss._expose()
 	var bell = boss._bells[boss._exposed]
