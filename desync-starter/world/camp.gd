@@ -1,37 +1,42 @@
 extends PlayArea
 
-var run: RunState
+signal finished
 
-func enter(session: RunState, tuning: MovementConfig) -> void:
-	run = session
-	super.enter(session, tuning)
-	_update_portal()
+func enter(state: RunState, tuning: MovementConfig) -> void:
+	super.enter(state, tuning)
+	for pit in $Pits.get_children():
+		var key: StringName = pit.destination
+		var hint := "Drop in"
+		if session.has_crystal(key):
+			hint = "Collected"
+			pit.label.modulate = Color("89ffd3")
+		elif session.waiting(key):
+			hint = "Crystal waiting"
+			pit.label.modulate = Color("ffdb83")
+		pit.label.text = RunState.TITLES[key] + "\n" + hint
+	$Gates/Final/Label.text = "E   Open gate" if session.can_finish() else "Gate locked  %d/4" % session.crystals.size()
 
-func _update_portal() -> void:
-	var text := "E  The Core"
-	if run.game_complete:
-		text = "Portal closed"
-	elif run.rescue_pending:
-		text = "E  Close portal"
-	elif not run.can_enter_core():
-		text = "Core needs 3 crystals"
-	$Gates/core/Label.text = text
+func crossed_pit(previous: Rect2, current: Rect2) -> bool:
+	for pit in $Pits.get_children():
+		if pit.crossed(previous, current):
+			travel_requested.emit(pit.destination)
+			return true
+	return false
 
-func use_gate(destination: StringName) -> void:
-	if destination != &"core" or run.can_enter_core():
-		super.use_gate(destination)
-	elif run.rescue_pending and run.rescue_arrived:
-		run.game_complete = true
-		run.rescue_pending = false
-		_update_portal()
+func use_gate(_destination: StringName) -> void:
+	if player.grounded and session.can_finish():
+		session.game_complete = true
+		$Gates/Final/Label.text = "Gate open"
+		$GateDoor.hide()
+		finished.emit()
 
 func status() -> String:
-	if run == null:
-		return ""
-	if run.game_complete:
-		return "Rescue complete. Portal closed."
-	if run.rescue_pending:
-		return "Rescued! Press E at the Core to close the portal."
-	if $Gates/core.contains(player.bounds()) and not run.can_enter_core():
-		return "Collect all three crystals to open the Core."
-	return super.status()
+	if not session: return ""
+	if session.game_complete: return "Gate open"
+	if $Gates/Final.contains(player.bounds()):
+		if session.can_finish(): return "E   Open the gate"
+		var missing := PackedStringArray()
+		for key in RunState.REGIONS:
+			if not session.has_crystal(key): missing.append(RunState.TITLES[key])
+		return "Missing  " + "  /  ".join(missing)
+	return "Drop in to enter     •     Jump across to skip"

@@ -22,16 +22,17 @@ func run() -> void:
 	check(actual == expected, "InputMap %s expected %s" % [actual, expected])
 	preload("res://tests/test_scenes.gd").new().test(self)
 	var app := preload("res://app/main.tscn").instantiate()
+	app.fade_seconds = 0
 	root.add_child(app)
 	await physics_frame
 	for id in RunState.REGIONS:
 		app.travel(id)
 		await process_frame
-		check(app.area.id == id and app.area.get_node("Terrain/Tiles").get_used_cells().size() > 0, "enter " + id)
+		check(app.area.id == id and app.area.get_node("Spawns/Reward") != null and not app.area.crystal.visible, "enter " + id)
 		app.travel(&"camp")
 		await process_frame
 		check(app.area.id == &"camp" and app.session.checkpoint == id, "return to " + id)
-		check(not app.area.get_node("Gates").get_node(NodePath(id)).contains(app.area.player.bounds()), "outside gate")
+		check(not app.area.get_node("Pits").get_node(NodePath(id)).contains(app.area.player.bounds()), "outside gate")
 	app.free()
 	for asset in ["flower_woods_tileset","cave_desert_tileset","campfire_frames","crystal_frames"]:
 		check(load("res://visuals/" + asset + ".tres") != null, asset)
@@ -41,13 +42,8 @@ func run() -> void:
 		for i in 60: view.advance(-1, pose, 1.0/60)
 		check(view.sprite.animation == (&"run" if pose == &"dash" else pose) and view.sprite.flip_h, pose)
 	view.free()
-	if "--sweep" in OS.get_cmdline_user_args():
-		await preload("res://tests/test_crossing.gd").new().test(self)
-	await preload("res://tests/test_delay.gd").new().test(self)
 	await preload("res://tests/test_replay.gd").new().test(self)
-	await preload("res://tests/test_reality.gd").new().test(self)
 	await preload("res://tests/test_progress.gd").new().test(self)
-	await preload("res://tests/core/test_host.gd").new().test(self)
 	await preload("res://tests/test_timeline.gd").new().test(self)
 	await preload("res://tests/test_depths.gd").new().test(self)
 	await preload("res://tests/test_movement.gd").new().test(self)

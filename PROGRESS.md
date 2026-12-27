@@ -100,3 +100,11 @@ Headless import passed after allowing local editor sockets. InputMap and physics
 - Started at b54d493 on 2026-12-26 UTC. Godot 4.7.2.stable.official.ed1daf0bf, Web templates and 18 original runtime hashes checked. Original verification passed five suites (870 checks) and all 15 routes at 30/60/120 render Hz. The sandbox initially prevented Godot's editor socket. The same check passed with local socket access.
 - Confirmed the Clockwork v2 archive and downloaded three free packs from the approved creator pages into the ignored inbox. Keep licensed source sheets out of public Git. No media generation.
 - Next up are session migration and retired content removal, Camp and transitions, licensed boss presentation, Dunes, Clockwork, Depths, Timeline, UI and the release verification. Existing unrelated untracked archives and backups remain untouched.
+
+## Phases 2–8 · four areas and encounters
+
+- Replaced the portal and three-key scheme with one win flag per world and four physical pickups. Camp, Depths, Timeline, Clockwork and Dunes are the only area roots. Removed Forest, Mirror, Core, their exclusive mechanics, rescue flow and tests. Shared collision bits and combat gem references were retained or remapped.
+- Camp has 48 px pits with descending foot crossings 24 px down and returns on the far side. Destination changes use a single paused-aware fade. Dunes uses a separate 180-tick replay. The shared swept-rectangle test came from the incoming clock body after Godot rejected an attempted Rect2 segment call.
+- Clockwork v2 has the lift, hammer, three lock lanes, gears and Golem. Depths keeps the four-bell puzzle and three combat targets. Timeline uses the Future mark, Past feed and three Present J strikes. Boss frames come from verified creator downloads. Boss media stays local and is prepared from original sheets by prepare-bosses.py.
+- Current checks passed 901 assertions across 31 scenes and the movement, state and regional tests. All four separate 60 Hz keyboard routes defeated the boss, left the crystal, returned and picked it up. Clockwork timing in the route was corrected to start running during the hammer rise. The route selector avoids the old debug launch arguments.
+- Remaining work includes the guide menu and victory experience, complete runs in both directions, release tooling, browser checks and documentation.

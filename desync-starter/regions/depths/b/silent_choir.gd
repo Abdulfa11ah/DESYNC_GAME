@@ -6,6 +6,7 @@ signal defeated
 signal health_changed(intact: int, total: int)
 signal fight_changed(active: bool)
 
+const BossView := preload("res://visuals/boss_view.gd")
 const BossBell := preload("res://regions/depths/b/boss_bell.gd")
 
 enum Step { DORMANT, GAP, WARNING, ACTIVE, RECOVERY, OPENING, DEFEATED }
@@ -65,7 +66,9 @@ var _ripple_left := 0.0
 var _marker: Node2D
 var _rng := RandomNumberGenerator.new()
 var _combat := Combat.new()
-var _actors: Array[PlayerView] = []
+var _actors: Array[BossView] = []
+var _hurt_left := 0.0
+var _death_left := 0.0
 var _gems: Array[AnimatedSprite2D] = []
 var _zones: Array[ColorRect] = []
 var _labels: Array[Label] = []
@@ -143,7 +146,7 @@ func on_echo(_seconds: float) -> void:
 
 func tick(frame: Dictionary, delta: float) -> void:
 	_advance(delta)
-	if is_fighting():
+	if is_fighting() and not _was_hit:
 		_combat.tick(player, frame, delta)
 		if not is_fighting():
 			_combat.clear()
@@ -260,6 +263,7 @@ func _run_hazards(delta: float) -> void:
 		if _was_hit or not _touches_player(rect):
 			continue
 		_was_hit = true
+		_combat.clear()
 		region.retry_requested.emit()
 		return
 
@@ -307,10 +311,12 @@ func _on_bell_struck(bell_index: int) -> void:
 	if remaining == 0:
 		_step = Step.DEFEATED
 		_clear_hazards()
-		_go_home()
+		_copies = false
+		_death_left = 1.0
 		fight_changed.emit(false)
 		defeated.emit()
 		return
+	_hurt_left = 0.3
 	if remaining == TOTAL - 1:
 		_attack_count = 0  # Phase 2 opens with the double strike.
 	_enter(Step.GAP, gap_seconds)
@@ -378,22 +384,22 @@ func status() -> String:
 				return prefix + "Echo incoming"
 			if region.pulse.cooldown_left > 0.00001:
 				return prefix + "Pulse charging   %.1fs" % region.pulse.cooldown_left
-			return prefix + "F  Pulse now!  %.1fs" % maxf(_left, 0.0)
+			return prefix + "F / Q  Pulse now!  %.1fs" % maxf(_left, 0.0)
 		Step.OPENING:
 			var hint := "Jump!  " if _exposed == 1 else ""
 			return prefix + hint + "Face OPEN    J hit / K shoot   %.1fs" % _left
-	return prefix + "Dodge, then pulse with F"
+	return prefix + "Dodge, then pulse with F / Q"
 
 
 func _build_indicators() -> void:
 	add_child(_combat)
 	for x in slot_x:
-		var actor: PlayerView = preload("res://player/player_view.tscn").instantiate()
+		var actor := BossView.new()
 		add_child(actor)
-		actor.scale = Vector2.ONE * 2.4
+		actor.configure(&"depths", 68.0)
 		_actors.append(actor)
 		for offset in BELL_OFFSETS:
-			_gems.append(Cues.gem(self, offset, &"mirror"))
+			_gems.append(Cues.gem(self, offset, &"timeline"))
 	_hint = Cues.caption(self, Vector2(0, -128), "", 16)
 	# Two live lanes, a safe lane and up to two delayed images.
 	for i in 5:
@@ -418,16 +424,36 @@ func _mark(index: int, rect: Rect2, color: Color, text: String) -> void:
 	label.show()
 
 
+func _pose(real: bool) -> StringName:
+	if _step == Step.DEFEATED:
+		return &"death"
+	if not real:
+		# A copy reenacts the delayed cue. It never owns a hitbox or a bell.
+		for image in _images:
+			if image.delay <= 0.0:
+				return &"attack"
+		return &"idle"
+	if _hurt_left > 0.0:
+		return &"hurt"
+	if _step == Step.WARNING:
+		return &"guard"
+	if _step == Step.ACTIVE:
+		return &"attack"
+	return &"idle"
+
+
 func _show_state(dt: float) -> void:
+	_hurt_left = maxf(0.0, _hurt_left - dt)
+	_death_left = maxf(0.0, _death_left - dt)
 	var won := _step == Step.DEFEATED
 	for i in slot_x.size():
 		var actor := _actors[i]
 		var real := i == _slot
-		actor.visible = real or _copies
+		actor.visible = (real or _copies) and (not won or _death_left > 0.0)
 		actor.position = Vector2(slot_x[i] - position.x, 0)
-		actor.modulate = Color(0.5, 1, 0.8) if won else Color(0.8, 0.6, 1.2)
 		if actor.visible:
-			actor.advance(-1, &"idle", dt)
+			var facing := 1 if player and player.global_position.x > actor.global_position.x else -1
+			actor.show_pose(_pose(real), facing)
 		for j in TOTAL:
 			var gem := _gems[i * TOTAL + j]
 			gem.visible = actor.visible and _intact[j]

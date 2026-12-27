@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://regions/timeline/b/section_b.tscn" id="s"]
 [ext_resource type="Script" path="res://regions/timeline/b/timeline_b_controller.gd" id="c"]
 
+[ext_resource type="PackedScene" path="res://world/components/crystal.tscn" id="crystal"]
 [ext_resource type="PackedScene" path="res://world/components/gate.tscn" id="gate"]
 
 [node name="Timeline" instance=ExtResource("a")]
@@ -24,6 +25,14 @@ position = Vector2(1464, 248)
 
 [node name="Summit" type="Marker2D" parent="Spawns"]
 position = Vector2(2080, 64)
+
+[node name="Reward" type="Marker2D" parent="Spawns"]
+position = Vector2(2376, 248)
+
+[node name="Crystal" parent="." instance=ExtResource("crystal")]
+visible = false
+position = Vector2(2480, 248)
+z_index = 1
 
 [node name="SectionB" parent="." instance=ExtResource("s")]
 position = Vector2(1440, 0)

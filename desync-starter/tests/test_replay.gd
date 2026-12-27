@@ -9,6 +9,7 @@ func test(t) -> void:
 	for i in 360: h.record(Vector2.ZERO, 1, &"run", 0)
 	t.check(frozen.count == 360 and frozen.positions[0].x == 740 and frozen.frames[359] == 1099, "wrap and immutable sample")
 	var app = preload("res://app/main.tscn").instantiate()
+	app.fade_seconds = 0
 	t.root.add_child(app)
 	app.travel(&"dunes")
 	await t.process_frame
@@ -33,7 +34,7 @@ func test(t) -> void:
 	t.check(not m.replay and m.occupants_a == 0 and m.latched and not m.echo.visible, "end clears echo but latch remains")
 	app.retry()
 	await t.process_frame
-	t.check(not app.area.mechanic.latched and not app.area.mechanic.replay, "retry closes")
+	t.check(app.area.mechanic.latched and not app.area.mechanic.replay, "open door and empty replay on retry")
 	m = app.area.mechanic
 	p = app.area.player
 	p.global_position = m.b.global_position
@@ -45,6 +46,7 @@ func test(t) -> void:
 	app.free()
 	var level = preload("res://world/echoing_dunes.tscn").instantiate()
 	t.root.add_child(level)
+	level.enter(RunState.new(), preload("res://player/movement_default.tres"))
 	m = level.mechanic
 	level.player.position = m.a.position
 	for i in 360:

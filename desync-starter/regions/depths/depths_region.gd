@@ -11,12 +11,10 @@ const FLAG_LURE := &"depths.lure"
 @onready var tile := $Layout/CrackedTile
 @onready var section := get_node_or_null("Layout/MountB/DepthsB")
 @onready var surfaces := $Layout/Surfaces.get_children()
-var run: RunState
 var _caught := false
 
-func enter(session: RunState, tuning: MovementConfig) -> void:
-	run = session
-	super.enter(session, tuning)
+func enter(state: RunState, tuning: MovementConfig) -> void:
+	super.enter(state, tuning)
 	pulse.listener = player
 	pulse.cues = cues
 	for surface in surfaces:
@@ -29,33 +27,32 @@ func enter(session: RunState, tuning: MovementConfig) -> void:
 	pursuer.cues = cues
 	pursuer.fell.connect(_on_lured)
 	pursuer.contact_hit.connect(_on_contact)
-	pursuer.reset(not run.has_flag(FLAG_LURE))
+	pursuer.reset(not session.has_flag(FLAG_LURE))
 	_refresh_gates()
 	if section:
-		section.cleared.connect(_on_clear)
+		section.cleared.connect(complete_boss)
 		section.boss.fight_changed.connect(_frame_arena)
 		section.bind_region(self, player)
 
 func _refresh_gates() -> void:
-	var opened := run.has_flag(FLAG_DRAIN)
+	var opened := session.has_flag(FLAG_DRAIN)
 	$Layout/DrainGate.set_open(opened)
 	$Gates/Drain.visible = opened
 	$Layout/DrainValve/Label.text = "Drain open" if opened else "E  Open drain"
-	$Layout/RouteGate.set_open(section != null and run.has_flag(FLAG_LURE))
-	$Layout/ChaseReset.visible = not run.has_flag(FLAG_LURE)
-	$Gates/Exit.visible = run.has_crystal(&"sound")
+	$Layout/RouteGate.set_open(section != null and session.has_flag(FLAG_LURE))
+	$Layout/ChaseReset.visible = not session.has_flag(FLAG_LURE)
 
 func step(frame: Dictionary, dt: float) -> void:
 	super.step(frame, dt)
-	if frame.get("retry", false) or $FallZone.contains(player.bounds()):
+	if leaving or frame.get("retry", false) or $FallZone.contains(player.bounds()):
 		return
 	if frame.get("interact", false):
 		if not prompt.is_empty():
 			return # A shared gate already requested travel.
 		if _near($Layout/DrainValve, 24):
-			run.set_flag(FLAG_DRAIN)
+			session.set_flag(FLAG_DRAIN)
 			_refresh_gates()
-		elif _near($Layout/ChaseReset, 24) and not run.has_flag(FLAG_LURE):
+		elif _near($Layout/ChaseReset, 24) and not session.has_flag(FLAG_LURE):
 			pursuer.reset(true)
 		elif section:
 			section.interact()
@@ -67,9 +64,9 @@ func step(frame: Dictionary, dt: float) -> void:
 	for surface in surfaces:
 		surface.tick(dt)
 	for marker in [$Spawns/section_2, $Spawns/section_3_door]:
-		if marker.name != run.checkpoint and _near(marker, 24):
+		if not session.waiting(id) and marker.name != session.checkpoint and _near(marker, 24):
 			checkpoint_reached.emit(marker.name)
-	if _near($Layout/ChaseStart, 50) and not run.has_flag(FLAG_LURE):
+	if _near($Layout/ChaseStart, 50) and not session.has_flag(FLAG_LURE):
 		pursuer.activate()
 	pursuer.tick(dt)
 	if _caught:
@@ -90,12 +87,7 @@ func _on_warning(surface: Node2D) -> void:
 	cues.emit_cue(Cues.STONE_WARNING, surface)
 
 func _on_lured() -> void:
-	run.set_flag(FLAG_LURE)
-	_refresh_gates()
-
-func _on_clear() -> void:
-	run.set_flag(&"depths.choir")
-	crystal_collected.emit(&"sound")
+	session.set_flag(FLAG_LURE)
 	_refresh_gates()
 
 func _frame_arena(active: bool) -> void:
@@ -126,13 +118,13 @@ func status() -> String:
 		return prompt
 	var x: float = $Layout.to_local(player.global_position).x
 	if x < -90:
-		return "Drain open. Go left for Clockwork Ruins." if run.has_flag(FLAG_DRAIN) else "E at the valve to open the Clockwork drain."
+		return "Drain open. Go left for Clockwork Ruins." if session.has_flag(FLAG_DRAIN) else "E at the valve to open the Clockwork drain."
 	if x < 640:
 		if pulse.cooldown_left > 0.00001:
 			return "Pulse  %.1fs    %s" % [pulse.cooldown_left, "   ".join(cues.echoes)]
-		return "F  Reveal the path to the right. Jump off fragile stones quickly."
+		return "F / Q  Reveal the path. Jump off fragile stones quickly."
 	if x < 1430:
-		if run.has_flag(FLAG_LURE):
+		if session.has_flag(FLAG_LURE):
 			return "Pursuer trapped. Continue right to the bells."
 		return "The image lags 1s. Cross the cracked tile and wait beyond it."
 	return section.status() if section else "Return to Camp."

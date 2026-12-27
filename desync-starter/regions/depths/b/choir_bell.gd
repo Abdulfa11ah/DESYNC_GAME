@@ -15,7 +15,7 @@ var _gem: AnimatedSprite2D
 func _ready() -> void:
 	_lamp = Cues.caption(self, Vector2(0, -74), "LIT")
 	_lamp.hide()
-	_gem = Cues.gem(self, Vector2(0, -38), &"mirror")
+	_gem = Cues.gem(self, Vector2(0, -38), &"timeline")
 	Cues.caption(self, Vector2(0, -15), str(number), 14)
 
 func strike() -> void:

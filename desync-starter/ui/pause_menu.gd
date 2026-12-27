@@ -24,3 +24,10 @@ func escape() -> void:
 		confirm(false)
 	else:
 		resume_requested.emit()
+
+func open_menu(_area: PlayArea, _pending: bool) -> void:
+	confirm(false)
+
+func show_victory() -> void:
+	show()
+	confirm(false)

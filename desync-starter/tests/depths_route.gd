@@ -5,41 +5,13 @@ func require(ok: bool, message: String) -> void:
 	if not ok:
 		fail(message + " " + str(game.session.checkpoint) + " " + game.area.status())
 
-func play() -> void:
-	game = preload("res://app/main.tscn").instantiate()
-	root.add_child(game)
-	await wait_ticks(4)
-	await gate("depths", &"depths")
-	check_world(&"depths")
-	await gate("Back", &"camp")
-	check_world(&"camp")
-	require(game.session.checkpoint == &"depths", "Camp return")
-	await gate("depths", &"depths")
+func complete() -> void:
 	await drain()
 	await crossing()
 	await chase()
 	await bells()
 	await fight()
-	await gate("Exit", &"camp")
-	check_world(&"camp")
-	require(not game.session.can_enter_core() and game.session.has_crystal(&"sound"), "sound bonus")
-	require("0/3" in game.get_node("Interface/HUD").text, "Core progress")
-	await gate("depths", &"depths")
-	require(game.area.section._won and game.area.get_node("Gates/Exit").visible, "peaceful revisit")
-	require(game.session.crystals.size() == 1, "only one crystal")
-	await tap(KEY_ESCAPE)
-	await tap(KEY_DOWN)
-	await tap(KEY_DOWN)
-	await tap(KEY_ENTER)
-	await wait_ticks(3)
-	await tap(KEY_DOWN)
-	await tap(KEY_ENTER)
-	await wait_ticks(7)
-	check_world(&"camp")
-	require(game.session.flags.is_empty() and game.session.crystals.is_empty(), "new run")
-	if not failed:
-		print("DEPTHS PASS   ticks=", tick)
-		quit()
+	await recover_reward()
 
 func drain() -> void:
 	require(not game.area.get_node("Gates/Drain").visible, "locked drain")
@@ -135,7 +107,8 @@ func avoid_strike() -> void:
 	var x: float = game.area.player.position.x
 	await walk_to(x + (85 if x < 2836 else -85))
 	await until_step(boss.Step.ACTIVE)
-	while boss._step == boss.Step.ACTIVE:
+	for i in 180:
+		if boss._step != boss.Step.ACTIVE: return
 		await wait_ticks(1)
 
 func break_bell() -> void:
@@ -201,8 +174,8 @@ func fight() -> void:
 	var local_x: float = game.area.section.to_local(game.area.player.global_position).x
 	await walk_to(game.area.section.global_position.x + clampf(local_x, lane.position.x + 22, lane.end.x - 22))
 	await break_bell()
-	require(game.session.has_crystal(&"sound") and game.area.section._won, "victory")
+	require(game.session.waiting(&"depths") and game.area.section._won, "victory")
 	await tap(KEY_R)
 	await wait_ticks(5)
 	require(game.area.section._won and game.area.section.boss._intact_count() == 0, "won retry")
-	await walk_to(2850)
+	require(game.area.crystal.visible, "pickup restored")

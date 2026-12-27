@@ -18,4 +18,4 @@ shape = SubResource("s0")
 [node name="Gem" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -20)
 sprite_frames = ExtResource("2")
-animation = &"forest"
+animation = &"depths"

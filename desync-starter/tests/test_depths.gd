@@ -13,6 +13,7 @@ func _press(app, code: Key) -> void:
 
 func test(t) -> void:
 	var app = preload("res://app/main.tscn").instantiate()
+	app.fade_seconds = 0
 	t.root.add_child(app)
 	await t.physics_frame
 	var run: RunState = app.session
@@ -118,14 +119,6 @@ func test(t) -> void:
 	_press(app, KEY_C)
 	await t.process_frame
 	t.check(app.session == run and not run.has_flag(&"depths.bells"), "preview leaves run intact")
-	run.set_flag(&"timeline.guardian")
-	run.set_flag(&"depths.choir")
-	t.check(run.award(&"timeline") and run.award(&"sound") and not run.award(&"sound"), "two unique bonuses")
-	run.award(&"forest")
-	app.refresh()
-	t.check(not run.can_enter_core() and "1/3" in app.get_node("Interface/HUD").text, "bonuses are not Core keys")
-	run.award(&"mirror")
-	run.award(&"dunes")
-	app.refresh()
-	t.check(run.can_enter_core() and "3/3" in app.get_node("Interface/HUD").text, "five crystals total")
+	t.check(run.mark_boss_defeated(&"depths") and run.waiting(&"depths"), "victory without pickup")
+	t.check(run.award(&"depths") and not run.award(&"depths"), "unique Depths award")
 	app.free()

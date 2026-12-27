@@ -1,11 +1,17 @@
 extends Label
 
-func refresh(area: PlayArea, count: int, timeline_crystal := false, sound_crystal := false) -> void:
-	var keys := count - int(timeline_crystal) - int(sound_crystal)
-	var bonus := "  + Timeline" if timeline_crystal and area.id in [&"timeline", &"camp"] else ""
-	if sound_crystal and area.id in [&"depths", &"camp"]:
-		bonus += "  + Sound"
-	var separator := "\n" if area.id in [&"timeline", &"depths"] else "     "
-	var caption := "%s     Crystals %d/3%s%s%s" % [area.title, keys, bonus, separator, area.status()]
-	if text != caption:
-		text = caption
+var message := ""
+var remaining := 0.0
+
+func collected(id: StringName) -> void:
+	message = RunState.TITLES[id] + " crystal collected"
+	remaining = 2.0
+
+func refresh(area: PlayArea, count: int) -> void:
+	var action := area.status()
+	if remaining > 0:
+		action = message
+	elif area.session.waiting(area.id):
+		action = "Collect the crystal"
+	var caption := "%s     Crystals  %d/4\n%s" % [area.title, count, action]
+	if text != caption: text = caption

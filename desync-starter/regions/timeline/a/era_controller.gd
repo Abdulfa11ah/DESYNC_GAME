@@ -161,7 +161,7 @@ func after_move() -> void:
 
 
 func _remember(next: StringName) -> void:
-	if marker == next:
+	if marker == next or run.waiting(&"timeline"):
 		return
 	marker = next
 	recovery_reached.emit(marker)

@@ -11,7 +11,6 @@ const Cues := preload("res://regions/depths/a/depths_cues.gd")
 enum State { LISTEN, PRACTICE, INPUT, SOLVED }
 
 const FLAG_BELLS := &"depths.bells"
-const CRYSTAL := &"sound"
 const CLUE_ID := &"depths.sister_clue"
 
 @export_group("Four bells")
@@ -67,8 +66,8 @@ func bind_region(new_region: Node, new_player: Runner) -> void:
 	boss.connect("defeated", _on_boss_defeated)
 	region.pulse.register_target(boss)
 	region.pulse.connect("pulsed", Callable(boss, "on_pulse"))
-	_won = region.run.has_crystal(CRYSTAL)
-	if _won or region.run.has_flag(FLAG_BELLS):
+	_won = region.session.boss_defeated(region.id)
+	if _won or region.session.has_flag(FLAG_BELLS):
 		_set_state(State.SOLVED)
 	door.set_open(state == State.SOLVED)
 	arena_gate.set_open(true)
@@ -107,7 +106,7 @@ func submit() -> void:
 		return
 	if attempt == reference_sequence:
 		_set_state(State.SOLVED)
-		region.run.set_flag(FLAG_BELLS)
+		region.session.set_flag(FLAG_BELLS)
 		door.set_open(true)
 		_register_checkpoint()
 	else:
@@ -151,7 +150,9 @@ func tick(frame: Dictionary, delta: float) -> void:
 
 func status() -> String:
 	if _won:
-		return "Sound collected. Head right to Camp."
+		if region.session.has_crystal(region.id):
+			return "Depths crystal collected. Exit right to Camp."
+		return "Choir defeated. Touch the crystal before the exit."
 	if state == State.SOLVED:
 		return boss.status() if boss.is_fighting() else "Bells solved. Go right to the Silent Choir."
 	if state == State.LISTEN:
@@ -210,7 +211,7 @@ func _on_boss_defeated() -> void:
 	door.set_open(true)
 	if not sister_clue.is_empty():
 		clue_revealed.emit(CLUE_ID, sister_clue)
-	cleared.emit()  # Depths A awards the sound crystal.
+	cleared.emit()
 
 
 func _register_checkpoint() -> void:

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://regions/depths/b/depths_b.tscn" id="b"]
 
 [ext_resource type="TileSet" path="res://visuals/cave_desert_tileset.tres" id="atlas"]
+[ext_resource type="PackedScene" path="res://world/components/crystal.tscn" id="crystal"]
 [ext_resource type="PackedScene" path="res://world/components/gate.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://world/components/fall_zone.tscn" id="fall"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
@@ -267,6 +268,14 @@ text = "Checkpoint"
 
 [node name="depths_arena" type="Marker2D" parent="Spawns"]
 position = Vector2(2428, 208)
+
+[node name="Reward" type="Marker2D" parent="Spawns"]
+position = Vector2(2968, 208)
+
+[node name="Crystal" parent="." instance=ExtResource("crystal")]
+visible = false
+position = Vector2(3068, 208)
+z_index = 4
 
 [node name="Gates" type="Node2D" parent="."]
 

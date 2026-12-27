@@ -12,6 +12,7 @@ func _press(app, code: Key) -> void:
 
 func test(t) -> void:
 	var app = preload("res://app/main.tscn").instantiate()
+	app.fade_seconds = 0
 	t.root.add_child(app)
 	await t.physics_frame
 	var run: RunState = app.session
@@ -95,7 +96,7 @@ func test(t) -> void:
 	app.retry()
 	await t.process_frame
 	boss = app.area.mechanic.guardian
-	t.check(not boss.cut and not boss.identified and boss.armor == 6 and app.area.mechanic.door_open, "retry resets fight only")
+	t.check(not boss.cut and not boss.identified and boss.armor == 3 and app.area.mechanic.door_open, "retry resets fight only")
 	app.pause(true)
 	var timer: int = boss.left
 	await t.physics_frame
@@ -106,14 +107,8 @@ func test(t) -> void:
 	_press(app, KEY_G)
 	await t.process_frame
 	t.check(app.session == run and app.area.id == &"camp" and not run.has_flag(&"timeline.summit"), "exit preview")
-	run.set_flag(&"timeline.guardian")
-	t.check(run.award(&"timeline") and not run.award(&"timeline"), "one bonus reward")
-	run.award(&"forest")
-	run.award(&"dunes")
-	t.check(not run.can_enter_core(), "bonus cannot substitute for a key")
-	run.award(&"mirror")
-	app.refresh()
-	t.check(run.can_enter_core() and "3/3" in app.get_node("Interface/HUD").text, "three keys plus bonus")
+	t.check(run.mark_boss_defeated(&"timeline") and run.waiting(&"timeline"), "victory without pickup")
+	t.check(run.award(&"timeline") and not run.award(&"timeline"), "award exactly once")
 	app.free()
 	_test_guardian(t)
 
@@ -155,5 +150,5 @@ func _test_guardian(t) -> void:
 	hits.clear()
 	for i in boss.debris_ticks.y:
 		boss.tick(safe)
-	t.check(hits.is_empty() and boss.opening, "debris safe lane")
+	t.check(hits.is_empty() and not boss.opening, "debris safe lane")
 	arena.free()

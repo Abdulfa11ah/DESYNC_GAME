@@ -15,17 +15,25 @@ signal retry_requested
 @onready var mechanic: RegionMechanic = get_node_or_null("Mechanic")
 @onready var checkpoint: FixtureZone = get_node_or_null("Checkpoint")
 @onready var crystal: FixtureZone = get_node_or_null("Crystal")
+var session: RunState
 var reached := false
 var prompt := ""
+var leaving := false
+var _touching := false
 
-func enter(session: RunState, tuning: MovementConfig) -> void:
+func enter(state: RunState, tuning: MovementConfig) -> void:
+	session = state
 	player.config = tuning
 	player.position = $Spawns.get_node(NodePath(session.checkpoint)).position
 	player.velocity = Vector2.ZERO
-	reached = session.checkpoint == &"Retry"
+	reached = session.checkpoint in [&"Retry", &"Arena", &"Reward"]
+	if mechanic and mechanic.has_method("restore"):
+		mechanic.restore(session)
 	if crystal:
 		crystal.get_node("Gem").play(id)
-		crystal.visible = not session.crystals.has(id)
+		crystal.visible = session.waiting(id)
+		_touching = crystal.contains(player.bounds())
+		$Gates/Exit.visible = session.has_crystal(id)
 	if checkpoint and reached:
 		checkpoint.get_node("Label").text = "Checkpoint saved"
 	camera.limit_left = 0
@@ -35,6 +43,13 @@ func enter(session: RunState, tuning: MovementConfig) -> void:
 	follow()
 	camera.reset_smoothing()
 	camera.force_update_scroll()
+
+func complete_boss() -> void:
+	if leaving or not crystal or not session.mark_boss_defeated(id):
+		return
+	crystal.show()
+	_touching = crystal.contains(player.bounds())
+	checkpoint_reached.emit(&"Reward")
 
 func follow() -> void:
 	camera.position = Vector2(clampf(roundf(player.position.x) + 40, 240, width - 240), 135)
@@ -46,21 +61,30 @@ func step(frame: Dictionary, dt: float) -> void:
 		return
 	if mechanic:
 		mechanic.before_move(frame)
+	if leaving: return
+	var previous := player.feet()
 	player.simulate(frame, dt)
 	view.advance(player.facing, player.pose(), dt)
 	var body := player.bounds()
+	if crossed_pit(previous, player.feet()):
+		return
 	if $FallZone.contains(body):
 		retry_requested.emit()
 		return
 	if mechanic:
 		mechanic.after_move()
+	if leaving: return
 	if checkpoint and not reached and checkpoint.contains(body):
 		reached = true
 		checkpoint.get_node("Label").text = "Checkpoint saved"
 		checkpoint_reached.emit(&"Retry")
-	if crystal and crystal.visible and crystal.contains(body):
-		crystal.hide()
-		crystal_collected.emit(id)
+	if crystal and crystal.visible:
+		var touching := crystal.contains(body)
+		if touching and not _touching and session.award(id):
+			crystal.hide()
+			$Gates/Exit.show()
+			crystal_collected.emit(id)
+		_touching = touching
 	for gate in $Gates.get_children():
 		if gate.visible and gate.contains(body):
 			prompt = "E  Enter " + gate.title
@@ -68,6 +92,9 @@ func step(frame: Dictionary, dt: float) -> void:
 				use_gate(gate.destination)
 				return
 	follow()
+
+func crossed_pit(_previous: Rect2, _current: Rect2) -> bool:
+	return false
 
 func use_gate(destination: StringName) -> void:
 	travel_requested.emit(destination)

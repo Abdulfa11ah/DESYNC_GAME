@@ -1,46 +1,48 @@
 [gd_resource type="SpriteFrames" format=3]
-[ext_resource type="Texture2D" path="res://art/crystals/forest.png" id="forest"]
+[ext_resource type="Texture2D" path="res://art/crystals/forest.png" id="depths"]
 [ext_resource type="Texture2D" path="res://art/crystals/dunes.png" id="dunes"]
-[ext_resource type="Texture2D" path="res://art/crystals/mirror.png" id="mirror"]
+[ext_resource type="Texture2D" path="res://art/crystals/mirror.png" id="timeline"]
 
-[sub_resource type="AtlasTexture" id="forest_0"]
-atlas = ExtResource("forest")
+[ext_resource type="Texture2D" path="res://art/crystals/clockwork.png" id="clockwork"]
+
+[sub_resource type="AtlasTexture" id="depths_0"]
+atlas = ExtResource("depths")
 region = Rect2(0, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_1"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_1"]
+atlas = ExtResource("depths")
 region = Rect2(18, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_2"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_2"]
+atlas = ExtResource("depths")
 region = Rect2(36, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_3"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_3"]
+atlas = ExtResource("depths")
 region = Rect2(54, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_4"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_4"]
+atlas = ExtResource("depths")
 region = Rect2(72, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_5"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_5"]
+atlas = ExtResource("depths")
 region = Rect2(90, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_6"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_6"]
+atlas = ExtResource("depths")
 region = Rect2(108, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_7"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_7"]
+atlas = ExtResource("depths")
 region = Rect2(126, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_8"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_8"]
+atlas = ExtResource("depths")
 region = Rect2(144, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="forest_9"]
-atlas = ExtResource("forest")
+[sub_resource type="AtlasTexture" id="depths_9"]
+atlas = ExtResource("depths")
 region = Rect2(162, 0, 18, 30)
 
 [sub_resource type="AtlasTexture" id="dunes_0"]
@@ -83,57 +85,107 @@ region = Rect2(144, 0, 18, 30)
 atlas = ExtResource("dunes")
 region = Rect2(162, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_0"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_0"]
+atlas = ExtResource("timeline")
 region = Rect2(0, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_1"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_1"]
+atlas = ExtResource("timeline")
 region = Rect2(18, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_2"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_2"]
+atlas = ExtResource("timeline")
 region = Rect2(36, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_3"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_3"]
+atlas = ExtResource("timeline")
 region = Rect2(54, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_4"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_4"]
+atlas = ExtResource("timeline")
 region = Rect2(72, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_5"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_5"]
+atlas = ExtResource("timeline")
 region = Rect2(90, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_6"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_6"]
+atlas = ExtResource("timeline")
 region = Rect2(108, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_7"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_7"]
+atlas = ExtResource("timeline")
 region = Rect2(126, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_8"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_8"]
+atlas = ExtResource("timeline")
 region = Rect2(144, 0, 18, 30)
 
-[sub_resource type="AtlasTexture" id="mirror_9"]
-atlas = ExtResource("mirror")
+[sub_resource type="AtlasTexture" id="timeline_9"]
+atlas = ExtResource("timeline")
+region = Rect2(162, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_0"]
+atlas = ExtResource("clockwork")
+region = Rect2(0, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_1"]
+atlas = ExtResource("clockwork")
+region = Rect2(18, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_2"]
+atlas = ExtResource("clockwork")
+region = Rect2(36, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_3"]
+atlas = ExtResource("clockwork")
+region = Rect2(54, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_4"]
+atlas = ExtResource("clockwork")
+region = Rect2(72, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_5"]
+atlas = ExtResource("clockwork")
+region = Rect2(90, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_6"]
+atlas = ExtResource("clockwork")
+region = Rect2(108, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_7"]
+atlas = ExtResource("clockwork")
+region = Rect2(126, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_8"]
+atlas = ExtResource("clockwork")
+region = Rect2(144, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="clockwork_9"]
+atlas = ExtResource("clockwork")
 region = Rect2(162, 0, 18, 30)
 
 [resource]
-animations = [{"name": &"forest", "speed": 12, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("forest_0")},
-{"duration": 1.0, "texture": SubResource("forest_1")},
-{"duration": 1.0, "texture": SubResource("forest_2")},
-{"duration": 1.0, "texture": SubResource("forest_3")},
-{"duration": 1.0, "texture": SubResource("forest_4")},
-{"duration": 1.0, "texture": SubResource("forest_5")},
-{"duration": 1.0, "texture": SubResource("forest_6")},
-{"duration": 1.0, "texture": SubResource("forest_7")},
-{"duration": 1.0, "texture": SubResource("forest_8")},
-{"duration": 1.0, "texture": SubResource("forest_9")}]},
+animations = [{"name": &"clockwork", "speed": 12, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("clockwork_0")},
+{"duration": 1.0, "texture": SubResource("clockwork_1")},
+{"duration": 1.0, "texture": SubResource("clockwork_2")},
+{"duration": 1.0, "texture": SubResource("clockwork_3")},
+{"duration": 1.0, "texture": SubResource("clockwork_4")},
+{"duration": 1.0, "texture": SubResource("clockwork_5")},
+{"duration": 1.0, "texture": SubResource("clockwork_6")},
+{"duration": 1.0, "texture": SubResource("clockwork_7")},
+{"duration": 1.0, "texture": SubResource("clockwork_8")},
+{"duration": 1.0, "texture": SubResource("clockwork_9")}]},
+{"name": &"depths", "speed": 12, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("depths_0")},
+{"duration": 1.0, "texture": SubResource("depths_1")},
+{"duration": 1.0, "texture": SubResource("depths_2")},
+{"duration": 1.0, "texture": SubResource("depths_3")},
+{"duration": 1.0, "texture": SubResource("depths_4")},
+{"duration": 1.0, "texture": SubResource("depths_5")},
+{"duration": 1.0, "texture": SubResource("depths_6")},
+{"duration": 1.0, "texture": SubResource("depths_7")},
+{"duration": 1.0, "texture": SubResource("depths_8")},
+{"duration": 1.0, "texture": SubResource("depths_9")}]},
 {"name": &"dunes", "speed": 12, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("dunes_0")},
 {"duration": 1.0, "texture": SubResource("dunes_1")},
 {"duration": 1.0, "texture": SubResource("dunes_2")},
@@ -144,13 +196,13 @@ animations = [{"name": &"forest", "speed": 12, "loop": true, "frames": [{"durati
 {"duration": 1.0, "texture": SubResource("dunes_7")},
 {"duration": 1.0, "texture": SubResource("dunes_8")},
 {"duration": 1.0, "texture": SubResource("dunes_9")}]},
-{"name": &"mirror", "speed": 12, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("mirror_0")},
-{"duration": 1.0, "texture": SubResource("mirror_1")},
-{"duration": 1.0, "texture": SubResource("mirror_2")},
-{"duration": 1.0, "texture": SubResource("mirror_3")},
-{"duration": 1.0, "texture": SubResource("mirror_4")},
-{"duration": 1.0, "texture": SubResource("mirror_5")},
-{"duration": 1.0, "texture": SubResource("mirror_6")},
-{"duration": 1.0, "texture": SubResource("mirror_7")},
-{"duration": 1.0, "texture": SubResource("mirror_8")},
-{"duration": 1.0, "texture": SubResource("mirror_9")}]}]
+{"name": &"timeline", "speed": 12, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("timeline_0")},
+{"duration": 1.0, "texture": SubResource("timeline_1")},
+{"duration": 1.0, "texture": SubResource("timeline_2")},
+{"duration": 1.0, "texture": SubResource("timeline_3")},
+{"duration": 1.0, "texture": SubResource("timeline_4")},
+{"duration": 1.0, "texture": SubResource("timeline_5")},
+{"duration": 1.0, "texture": SubResource("timeline_6")},
+{"duration": 1.0, "texture": SubResource("timeline_7")},
+{"duration": 1.0, "texture": SubResource("timeline_8")},
+{"duration": 1.0, "texture": SubResource("timeline_9")}]}]

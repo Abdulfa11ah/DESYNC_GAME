@@ -8,8 +8,6 @@ const LIFT_HIGH := 96.0
 const LIFT_SIZE := Vector2(48, 8)
 
 @export var lift_speed := 1.0 # Pixels per tick.
-@export var hit_means_retry := true # Stand-in until the host has health.
-@export var interact_strikes := true # Stand-in until the player has attacks.
 
 @onready var section: Node2D = $"../SectionB"
 @onready var door: SolidGroup = $"../SectionB/Door"
@@ -25,8 +23,7 @@ const LIFT_SIZE := Vector2(48, 8)
 	$"../SectionB/Feed1", $"../SectionB/Feed2", $"../SectionB/Feed3"]
 @onready var guardian = $"../SectionB/Guardian"
 
-@onready var exit_gate: FixtureZone = $"../Gates/Exit"
-
+var strike_requested := false
 var door_open := false
 var summit := false
 var lift_goal := LIFT_LOW
@@ -55,9 +52,8 @@ func bind_session(session: RunState) -> void:
 	if run.has_flag(&"timeline.summit"):
 		summit = true
 		waiting.append(shortcut)
-	if run.has_flag(&"timeline.guardian"):
+	if run.boss_defeated(&"timeline"):
 		guardian.make_peaceful()
-		exit_gate.show()
 		waiting.append(exit_stairs)
 	_add_waiting()
 
@@ -130,6 +126,7 @@ func before_move(frame: Dictionary) -> void:
 		frame.erase(&"ability")
 		_say("Wait for the lift to stop.")
 	super(frame)
+	strike_requested = frame.get(&"melee", false)
 	_move_lift()
 	if frame.get(&"interact", false):
 		_use_section()
@@ -160,9 +157,6 @@ func _use_section() -> void:
 	var local := _local(body)
 	if guardian.identify(local):
 		_say("Conduit identified: feed %d." % (guardian.correct_feed + 1))
-	elif interact_strikes and guardian.is_near(local) and guardian.strike(&"melee"):
-		if not guardian.peaceful: # Keep the victory message.
-			_say("Armor hit.")
 
 
 func after_move() -> void:
@@ -172,15 +166,19 @@ func after_move() -> void:
 		_remember(&"TowerStart")
 	# A long double jump may clear the last few pixels of the summit.
 	var cleared_tower: bool = body.position.x >= section.position.x + guardian.LEFT
-	if player.grounded and (summit_zone.contains(body) or (not summit and cleared_tower)):
+	if player.grounded and not guardian.peaceful and (summit_zone.contains(body) or (not summit and cleared_tower)):
 		if not summit:
 			summit = true
 			run.set_flag(&"timeline.summit")
 			waiting.append(shortcut)
 		_remember(&"Summit")
 	_add_waiting()
-	guardian.tick(_local(body))
-	guardian.show_state(_local(body))
+	var local := _local(body)
+	if strike_requested and guardian.strike(local, player.facing) and not guardian.peaceful:
+		_say("Armor hit.")
+	strike_requested = false
+	guardian.tick(local)
+	guardian.show_state(local)
 
 
 func _local(body: Rect2) -> Rect2:
@@ -188,19 +186,16 @@ func _local(body: Rect2) -> Rect2:
 
 
 func _on_struck(_pattern: StringName) -> void:
-	if hit_means_retry:
-		(get_parent() as PlayArea).retry_requested.emit()
+	(get_parent() as PlayArea).retry_requested.emit()
 
 
 func _on_disarmed() -> void:
-	if run.has_flag(&"timeline.guardian"):
+	if run.boss_defeated(&"timeline"):
 		return
-	run.set_flag(&"timeline.guardian")
 	waiting.append(exit_stairs)
-	(get_parent() as PlayArea).crystal_collected.emit(&"timeline")
+	(get_parent() as PlayArea).complete_boss()
 	guardian_disarmed.emit()
-	exit_gate.show()
-	_say("Guardian disarmed. Timeline crystal collected.")
+	_say("Guardian disarmed. Touch the crystal.")
 
 
 func status() -> String:
@@ -213,7 +208,10 @@ func status() -> String:
 		elif guardian.era == Era.PAST:
 			action = "E  Feed %d" % (guardian.correct_feed + 1) if guardian.identified and not guardian.cut else "Q  Change time"
 		elif guardian.cut:
-			action = "E  Strike up close" if guardian.opening else "Dodge, then strike"
+			if era == Era.PRESENT:
+				action = "Face the Guardian and press J" if guardian.opening else "Dodge, then strike with J"
+			else:
+				action = "Q  Return to the Present"
 		elif guardian.identified:
 			action = "Q  Find the feed in the Past"
 		elif guardian.era == Era.FUTURE:
@@ -221,10 +219,10 @@ func status() -> String:
 		else:
 			action = "Q  Switch to Future"
 		return "%s   Guardian %s%%   %s" % [ERA_NAMES[era], String.num(guardian.fraction() * 100.0, 1), action]
-	if message_left > 0:
+	if guardian.peaceful:
+		action = "Exit right to Camp" if run.has_crystal(&"timeline") else "Touch the crystal before the exit."
+	elif message_left > 0:
 		action = message
-	elif guardian.peaceful:
-		action = "Guardian disarmed. Exit right to Camp"
 	elif summit:
 		action = "Drop right to the Guardian"
 	elif not door_open:

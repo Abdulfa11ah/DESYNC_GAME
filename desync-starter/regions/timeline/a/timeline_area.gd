@@ -9,9 +9,9 @@ func _ready() -> void:
 		func(marker: StringName) -> void: checkpoint_reached.emit(marker))
 
 
-func enter(session: RunState, tuning: MovementConfig) -> void:
-	super(session, tuning)
-	eras.bind_session(session)
+func enter(state: RunState, tuning: MovementConfig) -> void:
+	super(state, tuning)
+	eras.bind_session(state)
 
 # Show the full arena so even the far debris lanes are readable.
 func follow() -> void:

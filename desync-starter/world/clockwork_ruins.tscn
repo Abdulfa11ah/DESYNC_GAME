@@ -14,14 +14,63 @@
 [ext_resource type="Texture2D" path="res://art/cave_desert/underground3.png" id="mid"]
 [ext_resource type="TileSet" path="res://visuals/cave_desert_tileset.tres" id="terrain"]
 
+
+[ext_resource type="PackedScene" path="res://world/components/crystal.tscn" id="gem"]
+[ext_resource type="Script" path="res://world/components/zone.gd" id="zone"]
+[ext_resource type="Script" path="res://regions/clockwork/a/clock_hammer.gd" id="hammer"]
+[ext_resource type="Script" path="res://regions/clockwork/a/frozen_volley.gd" id="volley"]
+[ext_resource type="Script" path="res://regions/clockwork/a/volley_lane.gd" id="lane"]
+[ext_resource type="PackedScene" path="res://regions/clockwork/golem.tscn" id="golem"]
+[ext_resource type="Texture2D" path="res://art/cave_desert/terrain.png" id="stone"]
+
+[sub_resource type="AtlasTexture" id="rock"]
+atlas = ExtResource("stone")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="PressRoof"]
+size = Vector2(112, 144)
+
+[sub_resource type="RectangleShape2D" id="LandingFloor"]
+size = Vector2(128, 112)
+
+[sub_resource type="RectangleShape2D" id="ArenaFloor"]
+size = Vector2(480, 112)
+
+[sub_resource type="RectangleShape2D" id="LiftLever"]
+size = Vector2(40, 36)
+
+[sub_resource type="RectangleShape2D" id="VolleyLever"]
+size = Vector2(44, 40)
+
+[sub_resource type="RectangleShape2D" id="Landing"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="ShutterWall"]
+size = Vector2(16, 288)
+
+[sub_resource type="RectangleShape2D" id="ArenaDoorWall"]
+size = Vector2(16, 176)
+
+[sub_resource type="RectangleShape2D" id="RewardDoorWall"]
+size = Vector2(16, 176)
+
+[sub_resource type="RectangleShape2D" id="Bridge"]
+size = Vector2(240, 48)
+
+[sub_resource type="RectangleShape2D" id="Step"]
+size = Vector2(80, 36)
+
+[sub_resource type="RectangleShape2D" id="hammerfield"]
+size = Vector2(80, 144)
+
 [sub_resource type="RectangleShape2D" id="floor"]
-size = Vector2(544, 48)
+size = Vector2(784, 48)
 
 [sub_resource type="RectangleShape2D" id="wall"]
 size = Vector2(16, 768)
 
 [sub_resource type="RectangleShape2D" id="ceiling"]
-size = Vector2(1152, 16)
+size = Vector2(2240, 16)
 
 [sub_resource type="RectangleShape2D" id="fa"]
 size = Vector2(80, 86)
@@ -39,7 +88,7 @@ size = Vector2(90, 40)
 script = ExtResource("area")
 id = &"clockwork"
 title = "Clockwork Ruins"
-width = 1152
+width = 2240
 
 [node name="Backdrop" type="CanvasLayer" parent="."]
 layer = -2
@@ -58,7 +107,7 @@ collision_mask = 0
 script = ExtResource("solid")
 
 [node name="Floor" type="CollisionShape2D" parent="Terrain"]
-position = Vector2(272, 264)
+position = Vector2(392, 264)
 shape = SubResource("floor")
 
 [node name="Left" type="CollisionShape2D" parent="Terrain"]
@@ -66,11 +115,11 @@ position = Vector2(-8, 128)
 shape = SubResource("wall")
 
 [node name="Right" type="CollisionShape2D" parent="Terrain"]
-position = Vector2(1160, 128)
+position = Vector2(2248, 128)
 shape = SubResource("wall")
 
 [node name="Ceiling" type="CollisionShape2D" parent="Terrain"]
-position = Vector2(576, -8)
+position = Vector2(1120, -8)
 shape = SubResource("ceiling")
 
 [node name="Tiles" type="TileMapLayer" parent="Terrain"]
@@ -122,10 +171,331 @@ position = Vector2(120, 224)
 position = Vector2(260, 208)
 travel = Vector2(150, 0)
 
+
+[node name="Extension" type="TextureRect" parent="Terrain"]
+offset_left = 544.0
+offset_top = 240.0
+offset_right = 784.0
+offset_bottom = 288.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PressRoof" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(624, 72)
+shape = SubResource("PressRoof")
+
+[node name="PressRoofSurface" type="TextureRect" parent="Terrain"]
+offset_left = 568.0
+offset_top = 0.0
+offset_right = 680.0
+offset_bottom = 144.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="LandingFloor" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(1088, 226)
+shape = SubResource("LandingFloor")
+
+[node name="LandingFloorSurface" type="TextureRect" parent="Terrain"]
+offset_left = 1024.0
+offset_top = 170.0
+offset_right = 1152.0
+offset_bottom = 282.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="ArenaFloor" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(2000, 226)
+shape = SubResource("ArenaFloor")
+
+[node name="ArenaFloorSurface" type="TextureRect" parent="Terrain"]
+offset_left = 1760.0
+offset_top = 170.0
+offset_right = 2240.0
+offset_bottom = 282.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="LiftLever" type="Area2D" parent="."]
+position = Vector2(104, 240)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("zone")
+
+[node name="Shape" type="CollisionShape2D" parent="LiftLever"]
+position = Vector2(0, -18)
+shape = SubResource("LiftLever")
+
+[node name="Label" type="Label" parent="LiftLever"]
+offset_left = -48.0
+offset_top = -46.0
+offset_right = 48.0
+offset_bottom = -30.0
+z_index = 2
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "E  Lift"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="VolleyLever" type="Area2D" parent="."]
+position = Vector2(744, 240)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("zone")
+
+[node name="Shape" type="CollisionShape2D" parent="VolleyLever"]
+position = Vector2(0, -20)
+shape = SubResource("VolleyLever")
+
+[node name="Label" type="Label" parent="VolleyLever"]
+offset_left = -48.0
+offset_top = -46.0
+offset_right = 48.0
+offset_bottom = -30.0
+z_index = 2
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "E  Volley"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Landing" type="Area2D" parent="."]
+position = Vector2(1088, 170)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("zone")
+
+[node name="Shape" type="CollisionShape2D" parent="Landing"]
+position = Vector2(0, -16)
+shape = SubResource("Landing")
+
+[node name="Shutter" type="StaticBody2D" parent="."]
+position = Vector2(1016, 0)
+collision_mask = 0
+script = ExtResource("solid")
+
+[node name="ShutterWall" type="CollisionShape2D" parent="Shutter"]
+position = Vector2(0, 144)
+shape = SubResource("ShutterWall")
+
+[node name="ShutterWallSurface" type="TextureRect" parent="Shutter"]
+offset_left = -8.0
+offset_top = 0.0
+offset_right = 8.0
+offset_bottom = 288.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="ArenaDoor" type="StaticBody2D" parent="."]
+position = Vector2(1728, 0)
+collision_mask = 0
+script = ExtResource("solid")
+
+[node name="ArenaDoorWall" type="CollisionShape2D" parent="ArenaDoor"]
+position = Vector2(0, 88)
+shape = SubResource("ArenaDoorWall")
+
+[node name="ArenaDoorWallSurface" type="TextureRect" parent="ArenaDoor"]
+offset_left = -8.0
+offset_top = 0.0
+offset_right = 8.0
+offset_bottom = 176.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RewardDoor" type="StaticBody2D" parent="."]
+position = Vector2(2128, 0)
+collision_mask = 0
+script = ExtResource("solid")
+
+[node name="RewardDoorWall" type="CollisionShape2D" parent="RewardDoor"]
+position = Vector2(0, 88)
+shape = SubResource("RewardDoorWall")
+
+[node name="RewardDoorWallSurface" type="TextureRect" parent="RewardDoor"]
+offset_left = -8.0
+offset_top = 0.0
+offset_right = 8.0
+offset_bottom = 176.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Bypass" type="StaticBody2D" parent="."]
+visible = false
+collision_mask = 0
+script = ExtResource("solid")
+
+[node name="Bridge" type="CollisionShape2D" parent="Bypass"]
+position = Vector2(904, 264)
+shape = SubResource("Bridge")
+
+[node name="BridgeSurface" type="TextureRect" parent="Bypass"]
+offset_left = 784.0
+offset_top = 240.0
+offset_right = 1024.0
+offset_bottom = 288.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Step" type="CollisionShape2D" parent="Bypass"]
+position = Vector2(984, 222)
+shape = SubResource("Step")
+
+[node name="StepSurface" type="TextureRect" parent="Bypass"]
+offset_left = 944.0
+offset_top = 204.0
+offset_right = 1024.0
+offset_bottom = 240.0
+texture = SubResource("rock")
+stretch_mode = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="HammerRate" parent="Fields" instance=ExtResource("5")]
+position = Vector2(560, 166)
+kind = 1
+label_offset = Vector2(20, -10)
+
+[node name="Shape" parent="Fields/HammerRate" index="0"]
+shape = SubResource("hammerfield")
+
+[node name="Hammer" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+position = Vector2(624, 144)
+script = ExtResource("hammer")
+player = NodePath("../Player")
+head_size = Vector2(64, 88)
+drop = 46.0
+floor_distance = 96.0
+
+[node name="Lanes" type="Node2D" parent="."]
+
+[node name="Round1" type="Node2D" parent="Lanes"]
+script = ExtResource("lane")
+
+[node name="Start" type="Marker2D" parent="Lanes/Round1"]
+position = Vector2(1000, 222)
+
+[node name="End" type="Marker2D" parent="Lanes/Round1"]
+position = Vector2(804, 222)
+
+[node name="Align" type="Marker2D" parent="Lanes/Round1"]
+position = Vector2(832, 222)
+
+[node name="Prompt" type="Label" parent="Lanes/Round1/Align"]
+offset_left = -48.0
+offset_top = -24.0
+offset_right = 48.0
+offset_bottom = -8.0
+z_index = 2
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "·"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Round2" type="Node2D" parent="Lanes"]
+script = ExtResource("lane")
+
+[node name="Start" type="Marker2D" parent="Lanes/Round2"]
+position = Vector2(1000, 198)
+
+[node name="End" type="Marker2D" parent="Lanes/Round2"]
+position = Vector2(804, 198)
+
+[node name="Align" type="Marker2D" parent="Lanes/Round2"]
+position = Vector2(896, 198)
+
+[node name="Prompt" type="Label" parent="Lanes/Round2/Align"]
+offset_left = -48.0
+offset_top = -24.0
+offset_right = 48.0
+offset_bottom = -8.0
+z_index = 2
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "·"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Round3" type="Node2D" parent="Lanes"]
+script = ExtResource("lane")
+
+[node name="Start" type="Marker2D" parent="Lanes/Round3"]
+position = Vector2(1000, 174)
+
+[node name="End" type="Marker2D" parent="Lanes/Round3"]
+position = Vector2(804, 174)
+
+[node name="Align" type="Marker2D" parent="Lanes/Round3"]
+position = Vector2(960, 174)
+
+[node name="Prompt" type="Label" parent="Lanes/Round3/Align"]
+offset_left = -48.0
+offset_top = -24.0
+offset_right = 48.0
+offset_bottom = -8.0
+z_index = 2
+theme_override_font_sizes/font_size = 10
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "·"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Volley" type="Node" parent="." node_paths=PackedStringArray("player", "lanes_root", "lever", "landing", "bypass")]
+script = ExtResource("volley")
+player = NodePath("../Player")
+lanes_root = NodePath("../Lanes")
+lever = NodePath("../VolleyLever")
+landing = NodePath("../Landing")
+bypass = NodePath("../Bypass")
+speed = 64.0
+snap_pixels = 22.0
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Entry" type="Marker2D" parent="Spawns"]
 position = Vector2(104, 240)
+
+[node name="Volley" type="Marker2D" parent="Spawns"]
+position = Vector2(744, 240)
+
+[node name="Arena" type="Marker2D" parent="Spawns"]
+position = Vector2(1776, 170)
+
+[node name="Reward" type="Marker2D" parent="Spawns"]
+position = Vector2(2104, 170)
+
+[node name="Golem" parent="." instance=ExtResource("golem")]
+position = Vector2(2072, 170)
+
+[node name="Crystal" parent="." instance=ExtResource("gem")]
+position = Vector2(2160, 170)
+visible = false
 
 [node name="Gates" type="Node2D" parent="."]
 
@@ -142,7 +512,7 @@ title = "Depths"
 position = Vector2(112, 240)
 
 [node name="FallZone" parent="." instance=ExtResource("fall")]
-position = Vector2(576, 330)
+position = Vector2(1120, 330)
 
 [node name="Player" parent="." instance=ExtResource("4")]
 position = Vector2(104, 240)
@@ -152,17 +522,17 @@ position = Vector2(240, 135)
 limit_left = 0
 limit_top = 0
 limit_bottom = 270
-limit_right = 1152
+limit_right = 2240
 position_smoothing_enabled = false
 
 [node name="Clock" parent="." instance=ExtResource("clock")]
-position = Vector2(544, 0)
+position = Vector2(1152, 0)
 
 [node name="Retry" type="Marker2D" parent="Spawns"]
-position = Vector2(582, 170)
+position = Vector2(1190, 170)
 
 [node name="Checkpoint" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(582, 170)
+position = Vector2(1190, 170)
 
 [node name="Label" parent="Checkpoint" index="1"]
 offset_top = -114
@@ -170,7 +540,7 @@ offset_bottom = -98
 
 [node name="Exit" parent="Gates" instance=ExtResource("gate")]
 visible = false
-position = Vector2(1100, 170)
+position = Vector2(2208, 170)
 
 [node name="Mechanic" type="Node" parent="." node_paths=PackedStringArray("player", "fields_root", "movers_root")]
 script = ExtResource("3")
@@ -186,7 +556,7 @@ offset_bottom = 116.0
 theme_override_font_sizes/font_size = 10
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0,0,0,1)
-text = "Double jump to the clock"
+text = "Jump past the shuttle"
 horizontal_alignment = 1
 
 [editable path="Fields/Fast"]
@@ -194,3 +564,4 @@ horizontal_alignment = 1
 [editable path="Fields/Slow"]
 [editable path="Fields/Double"]
 [editable path="Checkpoint"]
+[editable path="Fields/HammerRate"]

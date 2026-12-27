@@ -4,3 +4,7 @@ build/
 .godot/
 export_credentials.cfg
 *.tmp
+
+# Local-only licensed boss inputs and frame resources
+desync-starter/art/bosses/
+desync-starter/visuals/bosses/
